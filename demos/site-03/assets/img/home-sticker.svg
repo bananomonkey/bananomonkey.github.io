@@ -1,0 +1,13 @@
+<svg width="215" height="206" viewBox="0 0 215 206" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M213.28 102.577C213.28 113.377 199.85 121.927 196.68 131.667C193.4 141.767 199.13 156.557 193.01 164.967C186.89 173.377 170.95 172.547 162.46 178.727C153.97 184.907 150.05 200.257 139.94 203.537C130.19 206.697 117.94 196.687 107.14 196.687C96.34 196.687 84.08 206.687 74.34 203.537C64.24 200.257 60.23 184.847 51.82 178.727C43.41 172.607 27.45 173.457 21.27 164.967C15.09 156.477 20.88 141.767 17.6 131.667C14.44 121.917 1 113.377 1 102.577C1 91.7768 14.43 83.2268 17.6 73.4868C20.88 63.3868 15.15 48.5968 21.27 40.1868C27.39 31.7768 43.33 32.6068 51.82 26.4268C60.31 20.2468 64.23 4.89681 74.34 1.61681C84.09 -1.54319 96.34 8.46681 107.14 8.46681C117.94 8.46681 130.2 -1.53319 139.94 1.61681C150.04 4.89681 154.05 20.3068 162.46 26.4268C170.87 32.5468 186.83 31.6968 193.01 40.1868C199.19 48.6768 193.4 63.3868 196.68 73.4868C199.85 83.2268 213.28 91.7768 213.28 102.577Z" fill="#14483B" stroke="#F9FFFE" stroke-width="2"/>
+<circle cx="107" cy="103" r="78" fill="none" stroke="#F9FFFE" stroke-width="1.4" stroke-dasharray="5 6" opacity="0.75"/>
+<g fill="#F9FFFE">
+  <ellipse cx="89" cy="57" rx="9" ry="14" transform="rotate(-32 89 57)"/>
+  <ellipse cx="121" cy="57" rx="9" ry="14" transform="rotate(32 121 57)"/>
+  <path d="M95 48c7 4 12 11 15 20" stroke="#14483B" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+  <path d="M115 48c-7 4-12 11-15 20" stroke="#14483B" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+</g>
+<text x="107" y="119" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="42" font-style="italic" font-weight="700" fill="#F9FFFE">Арома</text>
+<text x="107" y="140" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="9.5" letter-spacing="2.1" fill="#F9FFFE">СВЕЖАЯ ОБЖАРКА</text>
+<text x="107" y="166" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" letter-spacing="4" fill="#F9FFFE">★ ★ ★</text>
+</svg>
