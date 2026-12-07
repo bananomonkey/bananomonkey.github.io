@@ -5,37 +5,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>404 — страница не найдена</title>
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#09090b">
-  <link rel="icon" href="assets/avatar.png" type="image/png">
+  <meta name="theme-color" content="#f3efe6">
+  <link rel="icon" href="/assets/avatar.png" type="image/png">
   <style>
-    :root { color-scheme: dark; }
+    :root { color-scheme: light; }
     * { box-sizing: border-box; }
     body {
       margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
-      background: radial-gradient(700px 420px at 60% 0%, rgba(242,193,78,.1), transparent 65%), #09090b;
-      color: #f4f1e9;
-      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #f3efe6; color: #181611;
+      font-family: "Onest", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
     }
-    main { width: min(520px, 100%); text-align: center; }
-    img { width: 64px; height: 64px; border-radius: 18px; border: 1px solid rgba(255,255,255,.16); margin-bottom: 26px; }
-    .code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #f2c14e; font-size: 12px; letter-spacing: .18em; }
-    h1 { margin: 14px 0 12px; font-size: clamp(34px, 7vw, 56px); line-height: 1; letter-spacing: -.05em; }
-    p { margin: 0 0 28px; color: #9a9ca5; line-height: 1.65; }
+    main { width: min(520px, 100%); }
+    img { width: 56px; height: 56px; border-radius: 50%; margin-bottom: 30px; }
+    .code {
+      font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+      color: #b2481f;
+    }
+    h1 { margin: 14px 0 12px; font-size: clamp(34px, 7vw, 56px); line-height: 1.02; letter-spacing: -.05em; font-weight: 500; }
+    p { margin: 0 0 30px; color: #6d675b; line-height: 1.65; }
     a {
-      display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px;
-      border: 1px solid rgba(242,193,78,.35); border-radius: 999px;
-      background: rgba(242,193,78,.1); color: #f2c14e; font-weight: 600; text-decoration: none;
+      display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px;
+      border: 1px solid #181611; border-radius: 3px;
+      background: #181611; color: #f3efe6; font-size: 14px; font-weight: 500; text-decoration: none;
     }
-    a:hover { background: rgba(242,193,78,.18); }
+    a:hover { background: #b2481f; border-color: #b2481f; }
   </style>
 </head>
 <body>
   <main>
-    <img src="assets/avatar.png" alt="">
+    <img src="/assets/avatar.png" alt="">
     <div class="code">404</div>
     <h1>Страница не найдена</h1>
-    <p>Такой страницы нет или она была перемещена.</p>
-    <a href="./">На главную</a>
+    <p>Такой страницы нет или она была перемещена. Зато работы и цены — на главной.</p>
+    <a href="/">На главную</a>
   </main>
 </body>
 </html>

@@ -1,80 +1,65 @@
 (() => {
+  const nav = document.getElementById('nav');
+  const toggle = document.getElementById('navToggle');
   const header = document.querySelector('.site-header');
-  const navToggle = document.getElementById('nav-toggle');
-  const navLinks = document.getElementById('nav-links');
-  const dialog = document.getElementById('project-dialog');
+
+  const closeNav = () => {
+    if (!nav || !toggle) return;
+    nav.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Открыть меню');
+  };
+
+  if (toggle && nav) {
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    });
+
+    nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeNav));
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeNav();
+    });
+  }
 
   const onScroll = () => {
-    if (!header) return;
-    header.classList.toggle('is-scrolled', window.scrollY > 12);
+    if (header) header.classList.toggle('is-scrolled', window.scrollY > 8);
   };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
-  if (navToggle && navLinks) {
-    const setMenu = (open) => {
-      navLinks.classList.toggle('is-open', open);
-      navToggle.setAttribute('aria-expanded', String(open));
-      navToggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
-    };
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const targets = document.querySelectorAll(
+    '.section-head, .folder, .work-meta, .price-row, .steps li, .about-body, .faq-list details, .contact-inner > *'
+  );
 
-    navToggle.addEventListener('click', () => {
-      setMenu(!navLinks.classList.contains('is-open'));
-    });
-
-    navLinks.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => setMenu(false));
-    });
-
-    document.addEventListener('click', (event) => {
-      if (!navLinks.classList.contains('is-open')) return;
-      if (!navLinks.contains(event.target) && !navToggle.contains(event.target)) setMenu(false);
-    });
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    targets.forEach((el) => el.classList.add('reveal', 'is-visible'));
+    return;
   }
 
-  const revealItems = [...document.querySelectorAll('[data-reveal]')];
-  if ('IntersectionObserver' in window) {
-    revealItems.forEach((item) => item.classList.add('reveal'));
-    const observer = new IntersectionObserver((entries) => {
+  const groups = new Map();
+  targets.forEach((el) => {
+    el.classList.add('reveal');
+    const parent = el.parentElement;
+    const index = groups.get(parent) || 0;
+    groups.set(parent, index + 1);
+    el.style.transitionDelay = `${Math.min(index * 70, 280)}ms`;
+  });
+
+  const observer = new IntersectionObserver(
+    (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible');
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
-    revealItems.forEach((item) => observer.observe(item));
-  } else {
-    revealItems.forEach((item) => item.classList.add('is-visible'));
-  }
+    },
+    { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+  );
 
-  if (dialog) {
-    const openers = document.querySelectorAll('[data-project="site02"]');
-    const closers = dialog.querySelectorAll('.dialog-close, .dialog-close-text');
-
-    openers.forEach((opener) => {
-      opener.addEventListener('click', (event) => {
-        event.preventDefault();
-        if (typeof dialog.showModal === 'function') dialog.showModal();
-        else dialog.setAttribute('open', '');
-      });
-    });
-
-    closers.forEach((closer) => {
-      closer.addEventListener('click', () => {
-        if (typeof dialog.close === 'function') dialog.close();
-        else dialog.removeAttribute('open');
-      });
-    });
-
-    dialog.addEventListener('click', (event) => {
-      if (event.target !== dialog) return;
-      const rect = dialog.getBoundingClientRect();
-      const outside = event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
-      if (outside && typeof dialog.close === 'function') dialog.close();
-    });
-  }
-
-  const year = document.getElementById('year');
-  if (year) year.textContent = String(new Date().getFullYear());
+  targets.forEach((el) => observer.observe(el));
 })();
