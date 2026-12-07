@@ -3,7 +3,7 @@
 Одностраничный сайт-портфолио DevOps-инженера: инфраструктура, CI/CD,
 Kubernetes, observability и несколько живых проектов.
 
-- Сайт: <https://bananomonkey.github.io/portfolio/>
+- Сайт: <https://bananomonkey.github.io/>
 - GitHub: <https://github.com/bananomonkey>
 
 ## Структура
@@ -26,7 +26,7 @@ python3 -m http.server 8000
 ## Публикация
 
 GitHub Pages, legacy-деплой из ветки `main`, папка `/`.
-Сайт открывается по адресу `https://bananomonkey.github.io/portfolio/`.
+Сайт открывается по адресу `https://bananomonkey.github.io/`.
 
 ## Демо
 
