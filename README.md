@@ -1,44 +1,28 @@
-# Портфолио bananomonkey
+<p align="center">
+  <img src="docs/deploy-robot.svg" alt="Робот с механической рукой перекладывает кубики-коммиты на деплой" width="100%">
+</p>
 
-Сайт-портфолио веб-разработчика: лендинги, сайты для бизнеса и Telegram-боты.
-Лендинг от 10 000 ₽, дизайн и разработка без посредников.
+<h1 align="center">bananomonkey</h1>
 
-- Сайт: <https://bananomonkey.github.io/>
-- Telegram: <https://t.me/Sniri>
-- GitHub: <https://github.com/bananomonkey>
+<p align="center">
+  <b>Веб-разработчик · сайты и Telegram-боты</b><br>
+  Лендинги, сайты для бизнеса и боты под ключ. От 10 000 ₽, без посредников.
+</p>
 
-## Структура
+<p align="center">
+  <a href="https://bananomonkey.github.io/"><img alt="Сайт" src="https://img.shields.io/badge/сайт-bananomonkey.github.io-e8d6b0?style=flat-square&labelColor=0b0b0c"></a>
+  <a href="https://t.me/Sniri"><img alt="Telegram" src="https://img.shields.io/badge/telegram-@Sniri-e8d6b0?style=flat-square&labelColor=0b0b0c"></a>
+  <a href="https://github.com/bananomonkey/telegram-shop-bot"><img alt="Telegram Shop Bot" src="https://img.shields.io/badge/проект-telegram--shop--bot-e8d6b0?style=flat-square&labelColor=0b0b0c"></a>
+</p>
 
-- `index.html` — главная страница;
-- `assets/` — стили, скрипты, аватар и превью работ;
-- `demos/coffee-flowers/` — сайт кофейни «Кофе & Цветы» (React, статическая сборка);
-- `demos/site-03/` — лендинг кофейни «Арома» (HTML/CSS/JS);
-- `demos/site-01/` — каталог магазина робототехники (экспорт Next.js);
-- `projects/site-02/` — исходники Coffee & Flowers;
-- `.nojekyll` — отключает Jekyll на GitHub Pages.
+<p align="center">
+  <a href="https://github.com/olerast67/voice-teleprompter-android"><img alt="Дистрибьютер Suflyor" src="https://img.shields.io/badge/дистрибьютер-Suflyor%20·%20voice--teleprompter--android-8fe3b0?style=flat-square&labelColor=0b0b0c"></a>
+</p>
 
-## Локальный просмотр
+---
 
-```bash
-python3 -m http.server 8000
-```
+Сайты собираю сам — от структуры и дизайна до вёрстки, бэкенда и запуска. В портфолио — четыре проекта, которые можно открыть в браузере, и Telegram-бот для заказов со статусами и админ-панелью.
 
-Открыть <http://localhost:8000/>. Все демо открываются по ссылкам из папок с работами.
+**Ссылки:** [сайт](https://bananomonkey.github.io/) · [Telegram](https://t.me/Sniri) · [GitHub](https://github.com/bananomonkey) · [telegram-shop-bot](https://github.com/bananomonkey/telegram-shop-bot)
 
-## Публикация
-
-GitHub Pages, legacy-деплой из ветки `main`, папка `/`.
-Сайт открывается по адресу `https://bananomonkey.github.io/`.
-
-## Проекты
-
-- [Кофе & Цветы](https://bananomonkey.github.io/demos/coffee-flowers/) — сайт кофейни на React;
-- [Арома](https://bananomonkey.github.io/demos/site-03/) — лендинг кофейни;
-- [Робототехника](https://bananomonkey.github.io/demos/site-01/) — интернет-магазин;
-- [telegram-shop-bot](https://github.com/bananomonkey/telegram-shop-bot) — бот для заказов и статусов.
-
-## Благодарности
-
-Лендинг в `demos/site-03/` — адаптация открытого шаблона
-[coffee-shop-3_ui](https://github.com/ValentinMadiot/coffee-shop-3_ui)
-(HTML/CSS/JS, Swiper, ScrollReveal, Remix Icons).
+**Партнёрство:** дистрибьютер [Suflyor — голосового телепромптера для Android](https://github.com/olerast67/voice-teleprompter-android).

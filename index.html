@@ -1,20 +1,21 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" class="no-js">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>bananomonkey — веб-разработчик: сайты и Telegram-боты</title>
-  <meta name="description" content="Делаю лендинги, сайты для бизнеса и Telegram-ботов под ключ. Лендинг от 10 000 ₽, срок 3–7 дней. Дизайн, вёрстка, запуск — без посредников.">
-  <meta name="theme-color" content="#f3efe6">
+  <meta name="description" content="Лендинги, сайты для бизнеса и Telegram-боты под ключ. Лендинг от 10 000 ₽ за 3–7 дней. Дизайн, вёрстка и запуск — без посредников.">
+  <meta name="theme-color" content="#0b0b0c">
   <meta property="og:title" content="bananomonkey — веб-разработчик">
-  <meta property="og:description" content="Лендинги, сайты и Telegram-боты под ключ. От 10 000 ₽. Дизайн, вёрстка и запуск в одном лице.">
+  <meta property="og:description" content="Сайты, которые работают. Лендинги от 10 000 ₽, сайты для бизнеса и Telegram-боты под ключ.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/work-coffee.jpg">
   <link rel="icon" href="assets/avatar.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Onest:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/portfolio.css?v=20261207">
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/portfolio.css?v=20261208">
+  <script>document.documentElement.classList.remove('no-js')</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -25,65 +26,87 @@
         <img src="assets/avatar.png" alt="" width="36" height="36">
         <span>bananomonkey</span>
       </a>
-      <nav class="nav" id="nav" aria-label="Основная навигация">
-        <a href="#work">Работы</a>
-        <a href="#prices">Цены</a>
-        <a href="#process">Процесс</a>
-        <a href="#faq">Вопросы</a>
-        <a href="#contact">Контакты</a>
-      </nav>
-      <a class="header-cta" href="https://t.me/Sniri" target="_blank" rel="noopener">Написать</a>
-      <button class="nav-toggle" id="navToggle" aria-controls="nav" aria-expanded="false" aria-label="Открыть меню">
-        <span></span><span></span>
-      </button>
+      <div class="header-actions">
+        <a class="header-link" href="https://t.me/Sniri" target="_blank" rel="noopener">Telegram <span aria-hidden="true">↗</span></a>
+        <button class="menu-btn" id="menuToggle" type="button" aria-controls="menu" aria-expanded="false">
+          <span>Меню</span><i aria-hidden="true"></i>
+        </button>
+      </div>
     </div>
   </header>
 
+  <div class="menu-veil" id="menuVeil"></div>
+  <aside class="menu" id="menu" aria-label="Навигация" aria-hidden="true">
+    <div class="menu-head">
+      <span>Навигация</span>
+      <button class="menu-close" id="menuClose" type="button" aria-label="Закрыть меню">×</button>
+    </div>
+    <nav class="menu-nav">
+      <a href="#work"><em>01</em> Работы</a>
+      <a href="#prices"><em>02</em> Цены</a>
+      <a href="#process"><em>03</em> Процесс</a>
+      <a href="#about"><em>04</em> Обо мне</a>
+      <a href="#faq"><em>05</em> Вопросы</a>
+      <a href="#contact"><em>06</em> Контакты</a>
+    </nav>
+    <div class="menu-foot">
+      <a href="https://t.me/Sniri" target="_blank" rel="noopener">Telegram <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/bananomonkey" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <p>Лендинг от 10 000 ₽ · 3–7 дней</p>
+    </div>
+  </aside>
+
   <main id="main">
     <section class="hero">
-      <div class="container hero-grid">
+      <figure class="hero-photo" aria-hidden="true">
+        <div class="hero-photo-in">
+          <img src="demos/coffee-flowers/assets/images/hero-coffee.jpg" alt="">
+        </div>
+        <figcaption>Кофе &amp; Цветы · сайт кофейни</figcaption>
+      </figure>
+
+      <div class="container hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow">Веб-разработчик · сайты и Telegram-боты</p>
-          <h1>Сайты, которые<br>приносят <em>заявки</em>.</h1>
-          <p class="hero-lead">Делаю лендинги, сайты для бизнеса и ботов под ключ: структура, дизайн, вёрстка, запуск. Один исполнитель, без студийной наценки и конструкторов.</p>
-          <div class="hero-actions">
-            <a class="button button--fill" href="#work">Смотреть работы</a>
-            <a class="button button--line" href="https://t.me/Sniri" target="_blank" rel="noopener">Обсудить проект</a>
+          <p class="eyebrow"><i aria-hidden="true"></i> Веб-разработчик · сайты и Telegram-боты</p>
+          <h1><span>Сайты,</span><span>которые</span><span class="acc">работают.</span></h1>
+          <p class="hero-lede">Лендинги, сайты для бизнеса и Telegram-боты под ключ: структура, дизайн, вёрстка и запуск. Один исполнитель, без студийной наценки и конструкторов.</p>
+          <div class="hero-cta">
+            <a class="btn" href="https://t.me/Sniri" target="_blank" rel="noopener">
+              <span>Обсудить проект</span>
+              <i class="btn-arr" aria-hidden="true">→</i>
+            </a>
+            <a class="btn-ghost" href="#work"><i aria-hidden="true"></i> Смотреть работы · 4</a>
           </div>
-          <dl class="facts">
+          <dl class="hero-facts">
             <div>
-              <dt>Лендинг</dt>
-              <dd>от 10 000 ₽</dd>
+              <dt>от 10 000 ₽</dt>
+              <dd>лендинг под ключ</dd>
             </div>
             <div>
-              <dt>Срок</dt>
-              <dd>3–7 дней</dd>
+              <dt>3–7 дней</dt>
+              <dd>срок на лендинг</dd>
             </div>
             <div>
-              <dt>Оплата</dt>
-              <dd>по этапам</dd>
+              <dt>4</dt>
+              <dd>работы в эфире</dd>
             </div>
           </dl>
         </div>
-        <figure class="hero-card">
-          <img src="assets/avatar.png" alt="bananomonkey" width="340" height="400">
-          <figcaption>
-            <span>bananomonkey</span>
-            <span>Работаю удалённо</span>
-          </figcaption>
-        </figure>
       </div>
+
+      <div class="hero-scroll"><span class="wheel" aria-hidden="true"></span> Скролл</div>
+      <p class="hero-sign">bananomonkey · 2026</p>
     </section>
 
     <section class="section work" id="work">
       <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">01 — Работы</p>
+        <header class="section-head">
+          <p class="label"><span>01</span> Работы</p>
           <div class="section-head-row">
-            <h2>Проекты, которые<br>можно открыть.</h2>
-            <p class="section-note">Не картинки и не мокапы: каждую работу можно потрогать в браузере. Сайты свёрстаны и опубликованы.</p>
+            <h2 class="h2">Четыре проекта,<br>которые можно <em>открыть</em>.</h2>
+            <p class="section-note">Не картинки и не мокапы: каждую работу можно потрогать в браузере. Сайты свёрстаны, собраны и опубликованы.</p>
           </div>
-        </div>
+        </header>
 
         <div class="folders">
           <article class="work-item">
@@ -159,16 +182,17 @@
 
     <section class="section prices" id="prices">
       <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">02 — Цены</p>
+        <header class="section-head">
+          <p class="label"><span>02</span> Цены</p>
           <div class="section-head-row">
-            <h2>Сколько это стоит.</h2>
+            <h2 class="h2">Сколько это <em>стоит</em>.</h2>
             <p class="section-note">Цену фиксирую до старта. Если задача меняется — сначала обсуждаем и пересчитываем, а потом делаю.</p>
           </div>
-        </div>
+        </header>
 
         <div class="price-list">
           <div class="price-row">
+            <span class="price-num">01</span>
             <div class="price-info">
               <h3>Лендинг</h3>
               <p>Одна страница под задачу: структура, дизайн, адаптив, форма заявки, публикация.</p>
@@ -177,6 +201,7 @@
             <p class="price-value">от 10 000 ₽</p>
           </div>
           <div class="price-row">
+            <span class="price-num">02</span>
             <div class="price-info">
               <h3>Сайт для бизнеса</h3>
               <p>3–7 страниц: услуги, кейсы, команда, контакты. С SEO-основой и аналитикой.</p>
@@ -185,6 +210,7 @@
             <p class="price-value">от 25 000 ₽</p>
           </div>
           <div class="price-row">
+            <span class="price-num">03</span>
             <div class="price-info">
               <h3>Telegram-бот</h3>
               <p>Каталог, корзина, оформление заказа, статусы, уведомления и админ-панель.</p>
@@ -193,6 +219,7 @@
             <p class="price-value">от 15 000 ₽</p>
           </div>
           <div class="price-row">
+            <span class="price-num">04</span>
             <div class="price-info">
               <h3>Правки и поддержка</h3>
               <p>Новые блоки, ускорение, переносы, мелкие доработки по вашей задаче.</p>
@@ -208,60 +235,74 @@
 
     <section class="section process" id="process">
       <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">03 — Процесс</p>
+        <header class="section-head">
+          <p class="label"><span>03</span> Процесс</p>
           <div class="section-head-row">
-            <h2>Как проходит работа.</h2>
+            <h2 class="h2">Три шага —<br>и сайт <em>в эфире</em>.</h2>
             <p class="section-note">Понятные этапы и связь в Telegram. Вы всегда знаете, что происходит с проектом.</p>
           </div>
-        </div>
+        </header>
 
         <ol class="steps">
-          <li>
+          <li class="step">
+            <span class="step-ghost" aria-hidden="true">01</span>
             <span class="step-num">01</span>
             <h3>Бриф</h3>
             <p>20–30 минут в Telegram: задача, аудитория, сроки и бюджет. Без длинных анкет.</p>
           </li>
-          <li>
+          <li class="step">
+            <span class="step-ghost" aria-hidden="true">02</span>
             <span class="step-num">02</span>
-            <h3>Структура и дизайн</h3>
-            <p>Собираю прототип и макет. Правки на этом этапе бесплатны — доводим до результата.</p>
+            <h3>Дизайн и разработка</h3>
+            <p>Прототип, макет, вёрстка и формы. Правки на этапе дизайна бесплатны.</p>
           </li>
-          <li>
+          <li class="step">
+            <span class="step-ghost" aria-hidden="true">03</span>
             <span class="step-num">03</span>
-            <h3>Разработка</h3>
-            <p>Вёрстка, анимации, формы и интеграции. Показываю прогресс на тестовой ссылке.</p>
-          </li>
-          <li>
-            <span class="step-num">04</span>
             <h3>Запуск</h3>
-            <p>Домен, хостинг, аналитика, проверка на телефонах. Передаю доступы и короткую инструкцию.</p>
+            <p>Домен, хостинг, аналитика, проверка на телефонах. Передаю доступы и инструкцию.</p>
           </li>
         </ol>
       </div>
     </section>
 
     <section class="section about" id="about">
-      <div class="container about-grid">
-        <div class="about-title">
-          <p class="eyebrow">04 — Обо мне</p>
-          <h2>Один автор.<br>Весь проект.</h2>
-        </div>
-        <div class="about-body">
-          <p>Я веб-разработчик, в сети — <strong>bananomonkey</strong>. Делаю сайты сам: не передаю в студию и не собираю на готовых шаблонах. Закрываю весь цикл — дизайн, фронтенд, бэкенд для небольших сервисов и Telegram-боты.</p>
-          <p>Люблю аккуратные сетки, короткие тексты и сайты, которые быстро открываются на телефоне. Если задача требует большего, чем один разработчик, честно скажу об этом до начала работы.</p>
-          <p class="about-stack"><span>Рабочий стек</span> HTML, CSS, JavaScript, React, Next.js, Node.js, Python, aiogram, Figma, Git.</p>
+      <div class="container">
+        <header class="section-head about-head">
+          <p class="label"><span>04</span> Обо мне</p>
+          <h2 class="h2 manifest">Один автор.<br><em>Весь проект.</em></h2>
+        </header>
+
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>Я веб-разработчик, в сети — <strong>bananomonkey</strong>. Делаю сайты сам: не передаю в студию и не собираю на готовых шаблонах. Закрываю весь цикл — дизайн, фронтенд, бэкенд для небольших сервисов и Telegram-боты.</p>
+            <p>Люблю аккуратные сетки, короткие тексты и сайты, которые быстро открываются на телефоне. Если задача требует большего, чем один разработчик, честно скажу об этом до начала работы.</p>
+            <p class="about-stack"><span>Рабочий стек</span> HTML, CSS, JavaScript, React, Next.js, Node.js, Python, aiogram, Figma, Git.</p>
+          </div>
+
+          <div class="about-side">
+            <a class="partner-card" href="https://github.com/olerast67/voice-teleprompter-android" target="_blank" rel="noopener">
+              <p class="mini-label">Партнёрство</p>
+              <h3>Дистрибьютер Suflyor</h3>
+              <p>Я представляю проект <strong>voice-teleprompter-android</strong> — голосовой телепромптер для Android, который листает текст, пока вы говорите.</p>
+              <span class="partner-link">github.com/olerast67/voice-teleprompter-android <i aria-hidden="true">↗</i></span>
+            </a>
+            <div class="stack-card">
+              <p class="mini-label">Принцип</p>
+              <p>Один исполнитель на весь проект. Без менеджеров, посредников и скрытых этапов.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="section faq" id="faq">
       <div class="container faq-grid">
-        <div class="faq-head">
-          <p class="eyebrow">05 — Вопросы</p>
-          <h2>Коротко<br>о главном.</h2>
+        <header class="faq-head">
+          <p class="label"><span>05</span> Вопросы</p>
+          <h2 class="h2">Коротко<br>о <em>главном</em>.</h2>
           <p class="section-note">Если что-то осталось непонятным — просто напишите в Telegram.</p>
-        </div>
+        </header>
         <div class="faq-list">
           <details>
             <summary>Почему так недорого?</summary>
@@ -269,7 +310,7 @@
           </details>
           <details>
             <summary>Сколько времени занимает сайт?</summary>
-            <p>Лендинг — 3–7 дней, многостраничный сайт — 7–14 дней. Срок зависят от объёма и скорости согласований. Фиксирую его до старта.</p>
+            <p>Лендинг — 3–7 дней, многостраничный сайт — 7–14 дней. Срок зависит от объёма и скорости согласований. Фиксирую его до старта.</p>
           </details>
           <details>
             <summary>Можно посмотреть, как будет выглядеть сайт?</summary>
@@ -291,14 +332,17 @@
       </div>
     </section>
 
-    <section class="contact" id="contact">
-      <div class="container contact-inner">
-        <p class="eyebrow eyebrow--light">06 — Контакты</p>
-        <h2>Расскажите<br>о проекте.</h2>
-        <p class="contact-lead">Достаточно пары предложений: что делаете и какой сайт нужен. Отвечу в Telegram, обычно в течение дня.</p>
-        <div class="contact-actions">
-          <a class="button button--paper" href="https://t.me/Sniri" target="_blank" rel="noopener">Написать в Telegram</a>
-          <a class="contact-link" href="https://github.com/bananomonkey" target="_blank" rel="noopener">github.com/bananomonkey <span aria-hidden="true">↗</span></a>
+    <section class="final" id="contact">
+      <div class="container final-inner">
+        <p class="label"><span>06</span> Контакты</p>
+        <h2>Следующий<br>проект — <em>ваш</em>.</h2>
+        <p class="final-lede">Достаточно пары предложений: что делаете и какой сайт нужен. Отвечу в Telegram, обычно в течение дня.</p>
+        <div class="final-actions">
+          <a class="btn" href="https://t.me/Sniri" target="_blank" rel="noopener">
+            <span>Написать в Telegram</span>
+            <i class="btn-arr" aria-hidden="true">→</i>
+          </a>
+          <a class="btn-ghost" href="https://github.com/bananomonkey" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
@@ -316,6 +360,6 @@
     </div>
   </footer>
 
-  <script src="assets/portfolio.js?v=20261207"></script>
+  <script src="assets/portfolio.js?v=20261208"></script>
 </body>
 </html>
