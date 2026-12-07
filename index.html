@@ -3,121 +3,335 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Портфолио — bananomonkey</title>
-  <meta name="description" content="Портфолио разработчика: проекты, эксперименты и демо.">
-  <meta name="theme-color" content="#0b0d10">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0d10'/%3E%3Ctext x='32' y='43' font-family='system-ui,sans-serif' font-size='34' font-weight='700' fill='%23e8eef7' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #0b0d10;
-      --panel: #12161c;
-      --line: #252c36;
-      --text: #e8eef7;
-      --muted: #95a2b5;
-      --accent: #7dd3fc;
-    }
-    * { box-sizing: border-box; }
-    html, body { height: 100%; }
-    body {
-      margin: 0;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      background:
-        radial-gradient(900px 500px at 50% -10%, #17202b 0%, transparent 65%),
-        var(--bg);
-      color: var(--text);
-      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-    main {
-      width: min(640px, 100%);
-      padding: clamp(28px, 6vw, 56px);
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      background: color-mix(in srgb, var(--panel) 88%, transparent);
-      box-shadow: 0 24px 80px rgb(0 0 0 / 35%);
-      text-align: left;
-    }
-    .mark {
-      display: grid;
-      place-items: center;
-      width: 52px;
-      height: 52px;
-      margin-bottom: 26px;
-      border: 1px solid var(--line);
-      border-radius: 15px;
-      background: #0e1218;
-      color: var(--accent);
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: -0.04em;
-    }
-    .eyebrow {
-      margin: 0 0 12px;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-    h1 {
-      margin: 0 0 18px;
-      font-size: clamp(30px, 5.4vw, 46px);
-      line-height: 1.08;
-      letter-spacing: -0.035em;
-    }
-    .lead {
-      margin: 0 0 30px;
-      max-width: 46ch;
-      color: var(--muted);
-      font-size: clamp(15px, 2vw, 17px);
-      line-height: 1.6;
-    }
-    .links { display: flex; flex-wrap: wrap; gap: 10px; }
-    a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 42px;
-      padding: 0 16px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: border-color .18s ease, background .18s ease, transform .18s ease;
-    }
-    a:hover {
-      border-color: #3b4655;
-      background: #151b23;
-      transform: translateY(-1px);
-    }
-    a.primary { border-color: #2f4d60; background: #10202a; color: var(--accent); }
-    a.primary:hover { border-color: #3d6a85; background: #132833; }
-    footer {
-      margin-top: 34px;
-      padding-top: 18px;
-      border-top: 1px solid var(--line);
-      color: #6f7c8e;
-      font-size: 12px;
-    }
-    @media (prefers-reduced-motion: reduce) { a { transition: none; } }
-  </style>
+  <title>bananamonkey — DevOps-инженер</title>
+  <meta name="description" content="Портфолио DevOps-инженера: Kubernetes, Terraform, CI/CD, observability и живые проекты. Немного инженер-программист.">
+  <meta name="theme-color" content="#0a0a0b">
+  <meta property="og:title" content="bananamonkey — DevOps-инженер">
+  <meta property="og:description" content="Инфраструктура, которая работает. Kubernetes, Terraform, CI/CD, observability.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/avatar.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/portfolio.css">
 </head>
 <body>
-  <main>
-    <div class="mark" aria-hidden="true">B</div>
-    <p class="eyebrow">Портфолио</p>
-    <h1>Скоро здесь будет<br>новая версия сайта</h1>
-    <p class="lead">Репозиторий готовится к запуску портфолио: старые демо убраны в архив, а на этом месте появится главная страница с проектами и экспериментами.</p>
-    <div class="links">
-      <a class="primary" href="https://github.com/bananomonkey">GitHub</a>
-      <a href="https://github.com/bananomonkey?tab=repositories">Репозитории</a>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <div class="page-glow" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <div class="nav-wrap container">
+      <a class="brand" href="#top" aria-label="bananamonkey — на главную">
+        <img src="assets/avatar.png" alt="" width="32" height="32">
+        <span>bananamonkey</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Основная навигация">
+        <a href="#work">Проекты</a>
+        <a href="#about">Обо мне</a>
+        <a href="#stack">Стек</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-small" href="https://t.me/Sniri" target="_blank" rel="noreferrer">
+          Telegram
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M6 3h7v7"/></svg>
+        </a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span>
+        </button>
+      </div>
     </div>
-    <footer>© <span id="year">2026</span> bananomonkey</footer>
+  </header>
+
+  <main id="main">
+    <section class="hero container">
+      <div class="hero-copy">
+        <p class="eyebrow" data-reveal><span class="status-dot"></span> DevOps · SRE · автоматизация</p>
+        <h1 data-reveal>Инфраструктура,<br>которая <em>работает.</em></h1>
+        <p class="hero-lead" data-reveal>Проектирую и поддерживаю инфраструктуру: Kubernetes, Terraform, CI/CD и мониторинг. Пишу код, когда без него не обойтись.</p>
+
+        <div class="hero-actions" data-reveal>
+          <a class="btn btn-primary" href="#work">
+            Смотреть проекты
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="https://t.me/Sniri" target="_blank" rel="noreferrer">
+            Написать в Telegram
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M6 3h7v7"/></svg>
+          </a>
+        </div>
+
+        <div class="hero-meta" data-reveal>
+          <span><span class="status-dot"></span> открыт к проектам</span>
+          <span>remote-friendly</span>
+        </div>
+      </div>
+
+      <div class="hero-visual" data-reveal>
+        <div class="terminal">
+          <div class="terminal-top">
+            <div class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="terminal-tabs"><span class="is-active">prod-cluster</span><span>terraform</span></div>
+            <span class="terminal-health"><span class="status-dot"></span> healthy</span>
+          </div>
+
+          <div class="terminal-body">
+<pre><code><span class="c-comment"># cluster status</span>
+<span class="c-prompt">$</span> kubectl get pods -n prod
+<span class="c-head">NAME                   READY  STATUS</span>
+api-7f9c4d8b6-2xk9p    <span class="c-ok">1/1</span>    <span class="c-ok">Running</span>
+worker-5b8d7c9f4       <span class="c-ok">1/1</span>    <span class="c-ok">Running</span>
+redis-0                <span class="c-ok">1/1</span>    <span class="c-ok">Running</span>
+
+<span class="c-prompt">$</span> terraform apply -auto-approve
+<span class="c-ok">Apply complete!</span> Resources: 12 added,
+0 changed, 0 destroyed.
+<span class="c-cursor">▍</span></code></pre>
+          </div>
+
+          <div class="terminal-bottom">
+            <div><span>uptime</span><strong>99.98%</strong></div>
+            <div><span>deploys</span><strong>24 / week</strong></div>
+            <div><span>incidents</span><strong class="c-ok">0</strong></div>
+          </div>
+        </div>
+
+        <div class="hero-chip hero-chip-a"><span>K8s</span><i>orchestration</i></div>
+        <div class="hero-chip hero-chip-b"><span>IaC</span><i>terraform</i></div>
+        <div class="hero-orbit" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>KUBERNETES</span><b>·</b><span>TERRAFORM</span><b>·</b><span>DOCKER</span><b>·</b><span>GITHUB ACTIONS</span><b>·</b><span>PROMETHEUS</span><b>·</b><span>GRAFANA</span><b>·</b><span>AWS</span><b>·</b><span>LINUX</span><b>·</b><span>GO</span><b>·</b><span>PYTHON</span><b>·</b><span>ANSIBLE</span><b>·</b><span>HELM</span><b>·</b>
+        <span>KUBERNETES</span><b>·</b><span>TERRAFORM</span><b>·</b><span>DOCKER</span><b>·</b><span>GITHUB ACTIONS</span><b>·</b><span>PROMETHEUS</span><b>·</b><span>GRAFANA</span><b>·</b><span>AWS</span><b>·</b><span>LINUX</span><b>·</b><span>GO</span><b>·</b><span>PYTHON</span><b>·</b><span>ANSIBLE</span><b>·</b><span>HELM</span><b>·</b>
+      </div>
+    </div>
+
+    <section class="section container" id="services">
+      <div class="section-head" data-reveal>
+        <p class="label">[ 01 — подход ]</p>
+        <h2>Инфраструктура, которую<br><em>не страшно менять.</em></h2>
+        <p class="section-lead">Собираю систему целиком: от инфраструктуры как кода до пайплайнов, мониторинга и дежурства. Чтобы деплой был скучным, а сервис — предсказуемым.</p>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card" data-reveal>
+          <span class="service-num">01</span>
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>
+          </div>
+          <h3>Infrastructure as Code</h3>
+          <p>Terraform и Ansible: воспроизводимые окружения, ревью изменений, никаких «настроил руками и забыл».</p>
+          <div class="tags"><span>Terraform</span><span>Ansible</span><span>Pulumi</span></div>
+        </article>
+
+        <article class="service-card" data-reveal>
+          <span class="service-num">02</span>
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 4v5h14V4M5 20v-5h14v5"/><path d="M5 9h14M5 15h14"/><circle cx="8" cy="6.5" r=".8"/><circle cx="16" cy="17.5" r=".8"/></svg>
+          </div>
+          <h3>CI/CD</h3>
+          <p>Пайплайны от коммита до продакшена: проверки, сборка, безопасные релизы и быстрый откат.</p>
+          <div class="tags"><span>GitHub Actions</span><span>GitLab CI</span><span>Jenkins</span></div>
+        </article>
+
+        <article class="service-card" data-reveal>
+          <span class="service-num">03</span>
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3 4 7v5c0 4.5 3.4 7.6 8 9 4.6-1.4 8-4.5 8-9V7l-8-4Z"/><path d="M9 12.5 11 15l4-5"/></svg>
+          </div>
+          <h3>Kubernetes</h3>
+          <p>Контейнеризация, Helm, отказоустойчивость и масштабирование. Чтобы поды жили, а не страдали.</p>
+          <div class="tags"><span>Docker</span><span>Kubernetes</span><span>Helm</span></div>
+        </article>
+
+        <article class="service-card" data-reveal>
+          <span class="service-num">04</span>
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 17h16M4 17V7M8 14l3-4 3 2 5-7"/><circle cx="8" cy="14" r=".8"/><circle cx="11" cy="10" r=".8"/><circle cx="14" cy="12" r=".8"/><circle cx="19" cy="5" r=".8"/></svg>
+          </div>
+          <h3>Observability</h3>
+          <p>Метрики, логи, трейсы и алерты. Хочу узнавать о проблеме раньше, чем о ней напишут в поддержку.</p>
+          <div class="tags"><span>Prometheus</span><span>Grafana</span><span>OpenTelemetry</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container" id="work">
+      <div class="section-head section-head-split" data-reveal>
+        <div>
+          <p class="label">[ 02 — проекты ]</p>
+          <h2>Кейсы,<br>которые можно <em>открыть.</em></h2>
+        </div>
+        <p class="section-lead">Не только инфраструктура: вот несколько сайтов и инструментов, которые уже работают. Демо открываются прямо здесь.</p>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card" data-reveal>
+          <a class="project-media" href="demos/site-03/" aria-label="Открыть демо кофейни «Арома»">
+            <img src="assets/project-coffee.jpg" alt="Сайт кофейни «Арома»: стакан холодного кофе на зелёном фоне" loading="lazy">
+            <span class="project-arrow" aria-hidden="true">↗</span>
+          </a>
+          <div class="project-body">
+            <p class="project-kicker">Лендинг · кофейня</p>
+            <h3>Арома</h3>
+            <p>Адаптивный сайт кофейни: меню, корзина, анимации. Переведён на русский, цены и контакты — под Москву.</p>
+            <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Swiper</span></div>
+          </div>
+        </article>
+
+        <article class="project-card" data-reveal>
+          <a class="project-media" href="demos/site-01/" aria-label="Открыть демо интернет-магазина робототехники">
+            <img src="assets/project-robotics.jpg" alt="Интернет-магазин робототехники: синий герой с роботом и каталог" loading="lazy">
+            <span class="project-arrow" aria-hidden="true">↗</span>
+          </a>
+          <div class="project-body">
+            <p class="project-kicker">E-commerce · статический экспорт</p>
+            <h3>РОБОТОТЕХНИКА</h3>
+            <p>Каталог деталей для роботов и Arduino: карточки товаров, поиск, фильтры и адаптивная вёрстка.</p>
+            <div class="tags"><span>Next.js</span><span>Static export</span><span>CSS</span></div>
+          </div>
+        </article>
+
+        <article class="project-card" data-reveal>
+          <button class="project-media project-media-code" type="button" data-project="site02" aria-label="Подробнее о проекте Coffee & Flowers">
+            <div class="code-window" aria-hidden="true">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <div class="code-lines">
+                <p><i>// app/page.tsx</i></p>
+                <p><b>export default</b> <b>function</b> Page() {</p>
+                <p class="indent"><b>return</b> &lt;CoffeeShopHero /&gt;;</p>
+                <p>}</p>
+                <p class="code-muted">// next.js · prisma · typescript</p>
+              </div>
+            </div>
+            <span class="project-arrow" aria-hidden="true">↗</span>
+          </button>
+          <div class="project-body">
+            <p class="project-kicker">Веб-приложение · исходники</p>
+            <h3>Coffee &amp; Flowers</h3>
+            <p>Next.js + Prisma: витрина кофейни, каталог и локальная база. Есть статический экспорт и исходники.</p>
+            <div class="tags"><span>Next.js</span><span>Prisma</span><span>TypeScript</span></div>
+            <button class="text-link" type="button" data-project="site02">Подробнее <span>→</span></button>
+          </div>
+        </article>
+
+        <article class="project-card" data-reveal>
+          <a class="project-media" href="https://github.com/bananamonkey?tab=repositories" target="_blank" rel="noreferrer" aria-label="Проекты на GitHub">
+            <img src="assets/project-pixel.png" alt="Пиксельный аватар — проект Pixel Art Bot" loading="lazy">
+            <span class="project-arrow" aria-hidden="true">↗</span>
+          </a>
+          <div class="project-body">
+            <p class="project-kicker">Telegram-бот · Python</p>
+            <h3>Pixel Art Bot</h3>
+            <p>Превращает фото и GIF в бесшовные пиксельные текстуры, спрайты и тайлсеты. Без ИИ, на Pillow и NumPy.</p>
+            <div class="tags"><span>Python</span><span>Pillow</span><span>NumPy</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container about" id="about">
+      <div class="about-visual" data-reveal>
+        <div class="about-card">
+          <div class="about-ring" aria-hidden="true"></div>
+          <img src="assets/avatar.png" alt="Аватар bananamonkey" width="480" height="480">
+          <div class="about-badge"><span class="status-dot"></span> DevOps · SRE</div>
+        </div>
+      </div>
+
+      <div class="about-copy" data-reveal>
+        <p class="label">[ 03 — обо мне ]</p>
+        <h2>DevOps-инженер<br>с тягой к <em>коду.</em></h2>
+        <p>Собираю инфраструктуру, автоматизирую рутину и слежу за тем, чтобы сервисы оставались доступными. Люблю, когда изменения описаны кодом, деплой предсказуем, а алерты приходят раньше, чем пользователи замечают проблему.</p>
+        <p>Немного инженер-программист: Python, Go и Bash — чтобы не ждать, пока кто-то напишет нужный скрипт.</p>
+
+        <div class="about-facts">
+          <div><span>01</span><strong>Инфраструктура как продукт</strong><p>Надёжность, скорость и стоимость — вместе.</p></div>
+          <div><span>02</span><strong>Автоматизация вместо рутины</strong><p>Если делать дважды — пора писать пайплайн.</p></div>
+        </div>
+
+        <blockquote>«Надёжность — это не отдельная фича, а способ существования сервиса.»</blockquote>
+      </div>
+    </section>
+
+    <section class="section container" id="stack">
+      <div class="section-head" data-reveal>
+        <p class="label">[ 04 — стек ]</p>
+        <h2>Инструменты,<br>которые <em>в работе.</em></h2>
+        <p class="section-lead">Не список ради списка — то, с чем регулярно приходится иметь дело.</p>
+      </div>
+
+      <div class="stack-grid">
+        <div class="stack-group" data-reveal><h3>Cloud &amp; OS</h3><div><span>AWS</span><span>Google Cloud</span><span>Azure</span><span>Cloudflare</span><span>Linux</span><span>Proxmox</span></div></div>
+        <div class="stack-group" data-reveal><h3>Containers</h3><div><span>Docker</span><span>Kubernetes</span><span>Helm</span><span>Argo CD</span><span>Istio</span><span>OpenShift</span></div></div>
+        <div class="stack-group" data-reveal><h3>IaC &amp; CI/CD</h3><div><span>Terraform</span><span>Ansible</span><span>Pulumi</span><span>Packer</span><span>GitHub Actions</span><span>GitLab CI</span><span>Jenkins</span></div></div>
+        <div class="stack-group" data-reveal><h3>Observability</h3><div><span>Prometheus</span><span>Grafana</span><span>Datadog</span><span>Elasticsearch</span><span>OpenTelemetry</span><span>Sentry</span></div></div>
+        <div class="stack-group" data-reveal><h3>Data &amp; Messaging</h3><div><span>PostgreSQL</span><span>MySQL</span><span>Redis</span><span>MongoDB</span><span>Kafka</span><span>RabbitMQ</span></div></div>
+        <div class="stack-group" data-reveal><h3>Security &amp; Networking</h3><div><span>Vault</span><span>Consul</span><span>NGINX</span><span>Traefik</span><span>SonarQube</span><span>Trivy</span></div></div>
+        <div class="stack-group stack-group-wide" data-reveal><h3>Code &amp; VCS</h3><div><span>Python</span><span>Go</span><span>Bash</span><span>TypeScript</span><span>Node.js</span><span>Git</span><span>GitHub</span></div></div>
+      </div>
+    </section>
+
+    <section class="contact container" id="contact">
+      <div class="contact-card" data-reveal>
+        <p class="label">[ 05 — контакты ]</p>
+        <h2>Давайте обсудим<br><em>инфраструктуру.</em></h2>
+        <p>Открыт к проектам, консультациям и интересным задачам. Напишите пару слов о задаче — отвечу в Telegram.</p>
+
+        <div class="contact-links">
+          <a href="https://t.me/Sniri" target="_blank" rel="noreferrer" class="contact-link">
+            <span class="contact-link-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="m21 3-9.5 18-2.6-7.4L3 11l18-8Z"/><path d="m21 3-12 10.6"/></svg>
+            </span>
+            <span><small>Telegram</small><strong>@Sniri</strong></span>
+            <i aria-hidden="true">↗</i>
+          </a>
+          <a href="https://github.com/bananamonkey" target="_blank" rel="noreferrer" class="contact-link">
+            <span class="contact-link-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.4-1.1.7-1.3-2.2-.3-4.6-1.1-4.6-5A3.9 3.9 0 0 1 6.6 8c-.1-.3-.5-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .6 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.8v2.7c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>
+            </span>
+            <span><small>GitHub</small><strong>bananamonkey</strong></span>
+            <i aria-hidden="true">↗</i>
+          </a>
+        </div>
+
+        <div class="contact-meta">
+          <span><span class="status-dot"></span> открыт к проектам</span>
+          <span>обычно отвечаю в течение дня</span>
+        </div>
+      </div>
+    </section>
   </main>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+
+  <footer class="footer container">
+    <span>© <span id="year">2026</span> bananamonkey</span>
+    <span>Сделано на GitHub Pages</span>
+    <a href="#top">Наверх ↑</a>
+  </footer>
+
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
+    <button class="dialog-close" type="button" aria-label="Закрыть">×</button>
+    <p class="label">[ проект ]</p>
+    <h3 id="dialog-title">Coffee &amp; Flowers</h3>
+    <p>Next.js-приложение для кофейни: витрина, каталог и локальная база на Prisma. В репозитории лежат исходники, статический экспорт и отдельный лендинг.</p>
+    <div class="tags"><span>Next.js</span><span>Prisma</span><span>TypeScript</span><span>SQLite</span></div>
+    <div class="dialog-code">
+      <p><i>// структура проекта</i></p>
+      <p>src/app/page.tsx</p>
+      <p>prisma/schema.prisma</p>
+      <p>public/ · download/</p>
+    </div>
+    <div class="dialog-actions">
+      <a class="btn btn-primary" href="https://github.com/bananamonkey?tab=repositories" target="_blank" rel="noreferrer">Исходники на GitHub <span>↗</span></a>
+      <button class="btn btn-ghost dialog-close-text" type="button">Закрыть</button>
+    </div>
+  </dialog>
+
+  <script src="assets/portfolio.js"></script>
 </body>
 </html>
