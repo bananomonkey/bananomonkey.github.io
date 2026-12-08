@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/deploy-robot.svg" alt="Робот с механической рукой перекладывает кубики-коммиты на деплой" width="100%">
+  <img src="docs/tank-battle.svg" alt="Бесконечный бой двух танков на поле с бетонными стенами: они стреляют друг в друга и уворачиваются от каждого снаряда" width="100%">
 </p>
 
 <h1 align="center">bananomonkey</h1>
