@@ -223,8 +223,10 @@ function turretAngle(who, t) {
   const self = pos(who, t);
   let lead = 0.72;
   let aim;
+  // Башня целится в «расчётную» точку, не подглядывая за рывком.
+  // Именно поэтому снаряд уходит в молоко, когда цель смещается.
   for (let i = 0; i < 3; i += 1) {
-    aim = pos(other(who), t + lead);
+    aim = BASE[other(who)](t + lead);
     lead = len(aim.x - self.x, aim.y - self.y) / BULLET_SPEED;
   }
   let a = Math.atan2(aim.y - self.y, aim.x - self.x);
