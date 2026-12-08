@@ -14,7 +14,7 @@
   --acc-2: #f0e2c4;
   --glow: rgba(232, 214, 176, .45);
   --ok: #8fe3b0;
-  --font: "Onest", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Segoe UI", Onest, Roboto, sans-serif;
   --max: 1240px;
   --gutter: 40px;
   --ease: cubic-bezier(.76, 0, .24, 1);
@@ -28,6 +28,7 @@ body {
   font-family: var(--font);
   font-size: 16px;
   line-height: 1.55;
+  letter-spacing: -0.011em;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
   color-scheme: dark;
@@ -233,11 +234,6 @@ html.no-js .menu-nav a { opacity: 1; transform: none; }
 .hero-photo img {
   width: 100%; height: 100%; object-fit: cover; display: block;
   animation: photoReveal 2.4s var(--out) .1s both;
-}
-.hero-photo figcaption {
-  position: absolute; right: 54px; bottom: 72px; z-index: 2;
-  font-size: 10px; letter-spacing: .18em; text-transform: uppercase;
-  color: rgba(255, 255, 255, .62);
 }
 .hero-inner {
   position: absolute; left: 0; right: 0; top: 50%;
@@ -555,7 +551,7 @@ html.snap [data-words] .w { opacity: 1 !important; }
   .hero-photo-in::after {
     background: linear-gradient(180deg, rgba(11,11,12,.5), rgba(11,11,12,.72) 55%, #0b0b0c 100%);
   }
-  .hero-photo figcaption, .hero-works-head, .hero-works,
+  .hero-works-head, .hero-works,
   .hero-sign, .hero-scroll { display: none; }
   .hero-inner { position: relative; top: auto; transform: none; }
   .hero-copy { opacity: 1; transform: none; max-width: 640px; }
@@ -632,7 +628,7 @@ html.snap [data-words] .w { opacity: 1 !important; }
   .hero-photo { top: 0; left: 0; right: 0; bottom: auto; width: 100%; height: 72vh; opacity: .34; transform: none; }
   .hero-photo-in { -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent 100%); mask-image: linear-gradient(180deg, #000 30%, transparent 100%); }
   .hero-photo-in::after { background: linear-gradient(180deg, rgba(11,11,12,.5), rgba(11,11,12,.72) 55%, #0b0b0c 100%); }
-  .hero-photo figcaption, .hero-works-head, .hero-works, .hero-sign, .hero-scroll { display: none; }
+  .hero-works-head, .hero-works, .hero-sign, .hero-scroll { display: none; }
   .hero-inner { position: relative; top: auto; transform: none; }
   .hero-copy { opacity: 1; transform: none; }
   .final-bg img { transform: none; }
