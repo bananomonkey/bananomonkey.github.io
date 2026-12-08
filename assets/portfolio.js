@@ -102,9 +102,30 @@
     updateFinal();
   }
 
+  /* ---------- процесс: заполнение вертикальной линии ---------- */
+  const processSection = document.querySelector('.process');
+  const processRail = document.querySelector('.process-rail');
+  if (processSection && processRail && !reduceMotion) {
+    let ticking = false;
+    const updateRail = () => {
+      ticking = false;
+      const rect = processSection.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const sp = Math.min(1, Math.max(0, (vh * 0.75 - rect.top) / (rect.height * 0.8)));
+      processRail.style.setProperty('--sp', sp.toFixed(3));
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateRail);
+      }
+    }, { passive: true });
+    updateRail();
+  }
+
   /* ---------- появление секций ---------- */
   const revealTargets = document.querySelectorAll(
-    '.section-head, .folder, .work-meta, .price-row, .step, .about-copy, .about-side > *, .faq-list details, .final-inner > *'
+    '.section-head, .services-head > *, .folder, .work-meta, .service-list > li, .extra-card, .result-grid > li, .step, .author-photo, .author-copy > *, .seo-grid > *, .faq-list details, .final-inner > *'
   );
 
   if (reduceMotion || !('IntersectionObserver' in window)) {
