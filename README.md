@@ -15,9 +15,6 @@
   <a href="https://github.com/bananomonkey/telegram-shop-bot"><img alt="Telegram Shop Bot" src="https://img.shields.io/badge/проект-telegram--shop--bot-e8d6b0?style=flat-square&labelColor=0b0b0c"></a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/olerast67/voice-teleprompter-android"><img alt="Дистрибьютер Suflyor" src="https://img.shields.io/badge/дистрибьютер-Suflyor%20·%20voice--teleprompter--android-8fe3b0?style=flat-square&labelColor=0b0b0c"></a>
-</p>
 
 ---
 

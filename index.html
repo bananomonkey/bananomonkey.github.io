@@ -9,12 +9,13 @@
   <meta property="og:title" content="bananomonkey — веб-разработчик">
   <meta property="og:description" content="Сайты, которые работают. Лендинги от 10 000 ₽, сайты для бизнеса и Telegram-боты под ключ.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/work-coffee.jpg">
+  <meta property="og:image" content="assets/hero-architecture.webp">
   <link rel="icon" href="assets/avatar.png" type="image/png">
+  <link rel="preload" as="image" href="assets/hero-architecture.webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/portfolio.css?v=20261208">
+  <link rel="stylesheet" href="assets/portfolio.css?v=20261208b">
   <script>document.documentElement.classList.remove('no-js')</script>
 </head>
 <body>
@@ -57,45 +58,82 @@
   </aside>
 
   <main id="main">
-    <section class="hero">
-      <figure class="hero-photo" aria-hidden="true">
-        <div class="hero-photo-in">
-          <img src="demos/coffee-flowers/assets/images/hero-coffee.jpg" alt="">
-        </div>
-        <figcaption>Кофе &amp; Цветы · сайт кофейни</figcaption>
-      </figure>
-
-      <div class="container hero-inner">
-        <div class="hero-copy">
-          <p class="eyebrow"><i aria-hidden="true"></i> Веб-разработчик · сайты и Telegram-боты</p>
-          <h1><span>Сайты,</span><span>которые</span><span class="acc">работают.</span></h1>
-          <p class="hero-lede">Лендинги, сайты для бизнеса и Telegram-боты под ключ: структура, дизайн, вёрстка и запуск. Один исполнитель, без студийной наценки и конструкторов.</p>
-          <div class="hero-cta">
-            <a class="btn" href="https://t.me/Sniri" target="_blank" rel="noopener">
-              <span>Обсудить проект</span>
-              <i class="btn-arr" aria-hidden="true">→</i>
-            </a>
-            <a class="btn-ghost" href="#work"><i aria-hidden="true"></i> Смотреть работы · 4</a>
+    <section class="hero" id="hero">
+      <div class="hero-stage">
+        <figure class="hero-photo" aria-hidden="true">
+          <div class="hero-photo-in">
+            <picture>
+              <source media="(max-width: 700px)" srcset="assets/hero-architecture-720.webp">
+              <img src="assets/hero-architecture.webp" alt="Архитектурный кадр: фасад с вертикальными ламелями на фоне неба" width="1200" height="1800" fetchpriority="high">
+            </picture>
           </div>
-          <dl class="hero-facts">
-            <div>
-              <dt>от 10 000 ₽</dt>
-              <dd>лендинг под ключ</dd>
-            </div>
-            <div>
-              <dt>3–7 дней</dt>
-              <dd>срок на лендинг</dd>
-            </div>
-            <div>
-              <dt>4</dt>
-              <dd>работы в эфире</dd>
-            </div>
-          </dl>
-        </div>
-      </div>
+          <figcaption>Архитектура · Казань</figcaption>
+        </figure>
 
-      <div class="hero-scroll"><span class="wheel" aria-hidden="true"></span> Скролл</div>
-      <p class="hero-sign">bananomonkey · 2026</p>
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow"><i aria-hidden="true"></i> Веб-разработчик · сайты и Telegram-боты</p>
+            <h1><span>Сайты,</span><span>которые</span><span class="acc">работают.</span></h1>
+            <p class="hero-lede">Лендинги, сайты для бизнеса и Telegram-боты под ключ: структура, дизайн, вёрстка и запуск. Один исполнитель, без студийной наценки и конструкторов.</p>
+            <div class="hero-cta">
+              <a class="btn" href="https://t.me/Sniri" target="_blank" rel="noopener">
+                <span>Обсудить проект</span>
+                <i class="btn-arr" aria-hidden="true"><span>→</span><span>→</span></i>
+              </a>
+              <a class="btn-ghost" href="#work"><i aria-hidden="true"></i> Смотреть работы · 4</a>
+            </div>
+            <dl class="hero-facts">
+              <div>
+                <dt>от 10 000 ₽</dt>
+                <dd>лендинг под ключ</dd>
+              </div>
+              <div>
+                <dt>3–7 дней</dt>
+                <dd>срок на лендинг</dd>
+              </div>
+              <div>
+                <dt>4</dt>
+                <dd>работы в эфире</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="hero-works-head">
+          <p class="hero-kicker">Избранное · 2026</p>
+          <h2>Работы,<br><span>в эфире.</span></h2>
+        </div>
+
+        <ul class="hero-works">
+          <li style="--i:0">
+            <a href="demos/coffee-flowers/" target="_blank" rel="noopener">
+              <img src="assets/work-coffee.jpg" alt="Сайт кофейни «Кофе &amp; Цветы»" width="1400" height="972" loading="lazy">
+              <span>Кофе &amp; Цветы · React</span>
+            </a>
+          </li>
+          <li style="--i:1">
+            <a href="demos/site-03/" target="_blank" rel="noopener">
+              <img src="assets/work-aroma.jpg" alt="Лендинг кофейни «Арома»" width="1400" height="972" loading="lazy">
+              <span>Арома · лендинг</span>
+            </a>
+          </li>
+          <li style="--i:2">
+            <a href="demos/site-01/" target="_blank" rel="noopener">
+              <img src="assets/work-robotics.jpg" alt="Магазин робототехники" width="1400" height="972" loading="lazy">
+              <span>Робототехника · Next.js</span>
+            </a>
+          </li>
+          <li style="--i:3">
+            <a href="https://github.com/bananomonkey/telegram-shop-bot" target="_blank" rel="noopener">
+              <img src="assets/work-bot.jpg" alt="Telegram-бот магазина" width="1400" height="972" loading="lazy">
+              <span>Магазин в Telegram · aiogram</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="hero-scroll"><span class="wheel" aria-hidden="true"></span> Скролл</div>
+        <p class="hero-sign">bananomonkey · 2026</p>
+      </div>
     </section>
 
     <section class="section work" id="work">
@@ -103,7 +141,7 @@
         <header class="section-head">
           <p class="label"><span>01</span> Работы</p>
           <div class="section-head-row">
-            <h2 class="h2">Четыре проекта,<br>которые можно <em>открыть</em>.</h2>
+            <h2 class="h2" data-words>Четыре проекта,<br>которые можно <em>открыть</em>.</h2>
             <p class="section-note">Не картинки и не мокапы: каждую работу можно потрогать в браузере. Сайты свёрстаны, собраны и опубликованы.</p>
           </div>
         </header>
@@ -185,7 +223,7 @@
         <header class="section-head">
           <p class="label"><span>02</span> Цены</p>
           <div class="section-head-row">
-            <h2 class="h2">Сколько это <em>стоит</em>.</h2>
+            <h2 class="h2" data-words>Сколько это <em>стоит</em>.</h2>
             <p class="section-note">Цену фиксирую до старта. Если задача меняется — сначала обсуждаем и пересчитываем, а потом делаю.</p>
           </div>
         </header>
@@ -213,23 +251,23 @@
             <span class="price-num">03</span>
             <div class="price-info">
               <h3>Telegram-бот</h3>
-              <p>Каталог, корзина, оформление заказа, статусы, уведомления и админ-панель.</p>
+              <p>Бот для заявок, меню и уведомлений. Каталог, оплата и админ-панель — по объёму задачи.</p>
             </div>
-            <p class="price-time">5–10 дней</p>
-            <p class="price-value">от 15 000 ₽</p>
+            <p class="price-time">2–4 дня</p>
+            <p class="price-value">1 500–5 000 ₽</p>
           </div>
           <div class="price-row">
             <span class="price-num">04</span>
             <div class="price-info">
               <h3>Правки и поддержка</h3>
-              <p>Новые блоки, ускорение, переносы, мелкие доработки по вашей задаче.</p>
+              <p>Две недели после запуска — бесплатно. Дальше небольшие доработки от 500 ₽ или пакет часов.</p>
             </div>
-            <p class="price-time">по задаче</p>
-            <p class="price-value">от 2 000 ₽</p>
+            <p class="price-time">14 дней</p>
+            <p class="price-value">включено</p>
           </div>
         </div>
 
-        <p class="price-note">В стоимость входят адаптивная вёрстка, базовое SEO, подключение аналитики и помощь с доменом и хостингом. Тексты и фото — обсуждаются отдельно.</p>
+        <p class="price-note">В стоимость входят адаптивная вёрстка, базовое SEO, подключение аналитики и 14 дней правок после запуска. Дальше — от 500 ₽ за доработку или пакет поддержки.</p>
       </div>
     </section>
 
@@ -238,7 +276,7 @@
         <header class="section-head">
           <p class="label"><span>03</span> Процесс</p>
           <div class="section-head-row">
-            <h2 class="h2">Три шага —<br>и сайт <em>в эфире</em>.</h2>
+            <h2 class="h2" data-words>Три шага —<br>и сайт <em>в эфире</em>.</h2>
             <p class="section-note">Понятные этапы и связь в Telegram. Вы всегда знаете, что происходит с проектом.</p>
           </div>
         </header>
@@ -270,7 +308,7 @@
       <div class="container">
         <header class="section-head about-head">
           <p class="label"><span>04</span> Обо мне</p>
-          <h2 class="h2 manifest">Один автор.<br><em>Весь проект.</em></h2>
+          <h2 class="h2 manifest" data-words>Один автор.<br><em>Весь проект.</em></h2>
         </header>
 
         <div class="about-grid">
@@ -281,15 +319,13 @@
           </div>
 
           <div class="about-side">
-            <a class="partner-card" href="https://github.com/olerast67/voice-teleprompter-android" target="_blank" rel="noopener">
-              <p class="mini-label">Партнёрство</p>
-              <h3>Дистрибьютер Suflyor</h3>
-              <p>Я представляю проект <strong>voice-teleprompter-android</strong> — голосовой телепромптер для Android, который листает текст, пока вы говорите.</p>
-              <span class="partner-link">github.com/olerast67/voice-teleprompter-android <i aria-hidden="true">↗</i></span>
-            </a>
             <div class="stack-card">
               <p class="mini-label">Принцип</p>
               <p>Один исполнитель на весь проект. Без менеджеров, посредников и скрытых этапов.</p>
+            </div>
+            <div class="stack-card">
+              <p class="mini-label">Связь</p>
+              <p>Пишу в Telegram и показываю прогресс на каждом этапе. Отвечаю обычно в течение дня.</p>
             </div>
           </div>
         </div>
@@ -300,7 +336,7 @@
       <div class="container faq-grid">
         <header class="faq-head">
           <p class="label"><span>05</span> Вопросы</p>
-          <h2 class="h2">Коротко<br>о <em>главном</em>.</h2>
+          <h2 class="h2" data-words>Коротко<br>о <em>главном</em>.</h2>
           <p class="section-note">Если что-то осталось непонятным — просто напишите в Telegram.</p>
         </header>
         <div class="faq-list">
@@ -333,14 +369,17 @@
     </section>
 
     <section class="final" id="contact">
+      <div class="final-bg" aria-hidden="true">
+        <img src="assets/hero-architecture.webp" alt="" loading="lazy" width="1200" height="1800">
+      </div>
       <div class="container final-inner">
         <p class="label"><span>06</span> Контакты</p>
-        <h2>Следующий<br>проект — <em>ваш</em>.</h2>
+        <h2 data-words>Следующий<br>проект — <em>ваш</em>.</h2>
         <p class="final-lede">Достаточно пары предложений: что делаете и какой сайт нужен. Отвечу в Telegram, обычно в течение дня.</p>
         <div class="final-actions">
           <a class="btn" href="https://t.me/Sniri" target="_blank" rel="noopener">
             <span>Написать в Telegram</span>
-            <i class="btn-arr" aria-hidden="true">→</i>
+            <i class="btn-arr" aria-hidden="true"><span>→</span><span>→</span></i>
           </a>
           <a class="btn-ghost" href="https://github.com/bananomonkey" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
         </div>
@@ -360,6 +399,6 @@
     </div>
   </footer>
 
-  <script src="assets/portfolio.js?v=20261208"></script>
+  <script src="assets/portfolio.js?v=20261208b"></script>
 </body>
 </html>
