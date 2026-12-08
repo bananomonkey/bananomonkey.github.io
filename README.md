@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/tank-battle.svg" alt="Бесконечный бой двух танков на поле с бетонными стенами: они стреляют друг в друга и уворачиваются от каждого снаряда" width="100%">
+  <img src="docs/ascii-eye.svg" alt="ASCII-глаз в терминальной карточке: зрачок плавно смотрит влево и вправо, глаз моргает" width="100%">
 </p>
 
 <h1 align="center">bananomonkey</h1>
