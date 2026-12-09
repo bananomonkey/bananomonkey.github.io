@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-labelledby="title desc">
-  <title id="title">Терминал: приветствие, работы и команда</title>
-  <desc id="desc">Окно терминала в стиле Ubuntu. Набирается «Привет! Это моё портфолио», затем появляется список: четыре сайта, Telegram-бот, работа с командой разработчиков и ИИ, цена от 5 000 рублей. Цикл повторяется.</desc>
+  <title id="title">Терминал: приветствие, работы и команда далбае</title>
+  <desc id="desc">гой да?</desc>
   <defs>
     <clipPath id="greetClip">
       <rect x="377.736" y="76" width="0" height="42">
@@ -20,7 +20,7 @@
   <text x="78" y="49" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#5ad36a">&gt;_</text>
 
   <!-- заголовок -->
-  <text x="600" y="48" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#c3a9c4">user@portfolio:~</text>
+  <text x="600" y="48" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#c3a9c4">user@user:~</text>
 
   <!-- иконки справа -->
   <g fill="none" stroke="#d7c3d6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -71,7 +71,7 @@
     <animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.49375;0.52500;0.90625;0.97500;1.00000" values="0;0;1;1;0;0"/>
     <g>
       <animateTransform attributeName="transform" type="translate" dur="8s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.49375;0.53125;1.00000" values="0 8;0 8;0 0;0 0"/>
-      <text x="96" y="224" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" fill="#f0e9f2"><tspan fill="#5ad36a">›</tspan>  Сложные задачи — могу подключить команду</text>
+      <text x="96" y="224" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" fill="#f0e9f2"><tspan fill="#5ad36a">›</tspan>  Сложные задачи - могу подключить команду</text>
     </g>
   </g>
   
@@ -79,7 +79,7 @@
     <animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.54375;0.57500;0.90625;0.97500;1.00000" values="0;0;1;1;0;0"/>
     <g>
       <animateTransform attributeName="transform" type="translate" dur="8s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.54375;0.58125;1.00000" values="0 8;0 8;0 0;0 0"/>
-      <text x="96" y="256" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" fill="#f0e9f2"><tspan fill="#5ad36a">›</tspan>  Сайты от 5 000 ₽ · для фото могу использовать ИИ</text>
+      <text x="96" y="256" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" fill="#f0e9f2"><tspan fill="#5ad36a">›</tspan>  Сайты от 5 000 ₽ </text>
     </g>
   </g>
 </svg>
