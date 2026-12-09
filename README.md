@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/robot-arms.svg" alt="Две роборуки передают светящийся блок, но захват разжимается — блок падает, отскакивает от платформы и проваливается в люк" width="100%">
+  <img src="docs/terminal-deploy.svg" alt="Терминал: набирается git push, проходят build, test и deploy, загорается зелёный live и появляется ссылка на сайт" width="100%">
 </p>
 
 <h1 align="center">bananomonkey</h1>
