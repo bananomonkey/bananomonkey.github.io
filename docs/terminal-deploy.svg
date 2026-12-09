@@ -1,91 +1,85 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 326" width="1200" height="326" role="img" aria-labelledby="title desc">
-  <title id="title">Терминал: приветствие, работы в репозитории и clear</title>
-  <desc id="desc">Светлое окно терминала. Набирается «Привет! Это моё портфолио», появляется список из четырёх сайтов и Telegram-бота. Затем вводится команда clear, экран очищается, и цикл повторяется.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-labelledby="title desc">
+  <title id="title">Терминал: приветствие, работы и команда</title>
+  <desc id="desc">Окно терминала в стиле Ubuntu. Набирается «Привет! Это моё портфолио», затем появляется список: четыре сайта, Telegram-бот, работа с командой разработчиков и ИИ, цена от 5 000 рублей. Цикл повторяется.</desc>
   <defs>
     <clipPath id="greetClip">
-      <rect x="158.608" y="78" width="0" height="42">
-        <animate attributeName="width" dur="7s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.08571;0.40000;1.00000" values="0;0;399.29999999999995;399.29999999999995"/>
-      </rect>
-    </clipPath>
-    <clipPath id="clearClip">
-      <rect x="158.608" y="244" width="0" height="36">
-        <animate attributeName="width" dur="7s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.84286;0.91429;1.00000" values="0;0;86.25999999999999;86.25999999999999"/>
+      <rect x="377.736" y="76" width="0" height="42">
+        <animate attributeName="width" dur="8s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.07500;0.36250;1.00000" values="0;0;399.29999999999995;399.29999999999995"/>
       </rect>
     </clipPath>
   </defs>
 
-  <!-- окно: плоская светлая карточка, без подложки и градиентов -->
-  <rect x="50" y="20" width="1100" height="286" rx="14" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
-  <path d="M50 62 H1150" stroke="#d8dee4" stroke-width="1.2"/>
-  <path d="M51 63 H1149" stroke="#ffffff" stroke-width="1" opacity=".7"/>
+  <!-- окно -->
+  <rect x="50" y="20" width="1100" height="300" rx="12" fill="#2b0a27" stroke="#54204d" stroke-width="1.5"/>
+  <path d="M51 63 H1149" stroke="#1e071c" stroke-width="2"/>
+  <path d="M50" y="20" fill="none"/>
+  <path d="M62 20 H1138 Q1150 20 1150 32 V64 H50 V32 Q50 20 62 20 Z" fill="#3a1035"/>
 
-  <!-- кнопки окна -->
-  <circle cx="82" cy="41" r="6" fill="#ff5f56"/>
-  <circle cx="104" cy="41" r="6" fill="#ffbd2e"/>
-  <circle cx="126" cy="41" r="6" fill="#27c93f"/>
-  <text x="158" y="47" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#57606a">portfolio</text>
+  <!-- иконка терминала слева -->
+  <rect x="72" y="30" width="30" height="26" rx="6" fill="#471740"/>
+  <text x="78" y="49" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#5ad36a">&gt;_</text>
 
-  <!-- строка 1: промпт + приветствие -->
-  <text x="96" y="108" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="26" fill="#8c959f">~ $ </text>
+  <!-- заголовок -->
+  <text x="600" y="48" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#c3a9c4">user@portfolio:~</text>
+
+  <!-- иконки справа -->
+  <g fill="none" stroke="#d7c3d6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="1002" cy="42" r="6"/><path d="M1006.5 46.5 L1011 51"/>
+    <path d="M1038 38 H1052 M1038 42 H1052 M1038 46 H1052"/>
+    <path d="M1078 42 H1092"/>
+    <rect x="1106" y="36" width="12" height="12" rx="2"/>
+    <path d="M1134 36 L1146 48 M1146 36 L1134 48"/>
+  </g>
+
+  <!-- строка 1: приглашение + приветствие -->
+  <text x="96" y="106" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="26" fill="#5ad36a">user@portfolio:~$ </text>
 
   <g opacity="0">
-    <animate attributeName="opacity" dur="7s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.02143;0.93429;0.93714;1.00000" values="0;1;1;0;0"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.01875;0.90625;0.97500;1.00000" values="0;1;1;0;0"/>
     <g clip-path="url(#greetClip)">
-      <text x="158.608" y="108" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="26" font-weight="600" fill="#1f2328">Привет! Это моё портфолио</text>
+      <text x="377.736" y="106" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="26" font-weight="600" fill="#f8f3f9">Привет! Это моё портфолио</text>
     </g>
   </g>
 
-  <!-- курсор основной строки -->
-  <g opacity="0">
-    <animate attributeName="opacity" dur="7s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.81143;0.82571;0.92143;0.93000;1.00000" values="1;1;0;0;1;1"/>
-    <rect y="85" width="11" height="27" fill="#9a6700">
-      <animate attributeName="x" dur="7s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.08571;0.40000;0.92714;0.93571;1.00000" values="158.608;158.608;557.9079999999999;557.9079999999999;158.608;158.608"/>
-      <animate attributeName="opacity" dur="0.95s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.45000;0.50000;0.95000;1.00000" values="1;1;0;0;1"/>
+  <!-- курсор: едет за печатью, затем возвращается к промпту -->
+  <g>
+    <rect y="83" width="11" height="27" fill="#5ad36a">
+      <animate attributeName="x" dur="8s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.07500;0.36250;0.90000;0.93750;1.00000" values="377.736;377.736;777.036;777.036;377.736;377.736"/>
+      <animate attributeName="opacity" dur="1s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.45000;0.50000;0.95000;1.00000" values="1;1;0;0;1"/>
     </rect>
   </g>
 
-  <!-- строка 2: подводка -->
+  <!-- строки списка -->
   
   <g opacity="0">
-    <animate attributeName="opacity" dur="7s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.42857;0.46429;0.93429;0.93714;1.00000" values="0;0;1;1;0;0"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.39375;0.42500;0.90625;0.97500;1.00000" values="0;0;1;1;0;0"/>
     <g>
-      <animateTransform attributeName="transform" type="translate" dur="7s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.42857;0.47143;1.00000" values="0 8;0 8;0 0;0 0"/>
-      <text x="96" y="158" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" fill="#57606a">В этом репозитории:</text>
+      <animateTransform attributeName="transform" type="translate" dur="8s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.39375;0.43125;1.00000" values="0 8;0 8;0 0;0 0"/>
+      <text x="96" y="160" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" fill="#f0e9f2"><tspan fill="#5ad36a">›</tspan>  4 сайта — лендинги и сайты для бизнеса</text>
     </g>
   </g>
-
-  <!-- строка 3: сайты -->
   
   <g opacity="0">
-    <animate attributeName="opacity" dur="7s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.49286;0.52857;0.93429;0.93714;1.00000" values="0;0;1;1;0;0"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.44375;0.47500;0.90625;0.97500;1.00000" values="0;0;1;1;0;0"/>
     <g>
-      <animateTransform attributeName="transform" type="translate" dur="7s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.49286;0.53571;1.00000" values="0 8;0 8;0 0;0 0"/>
-      <text x="96" y="192" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" fill="#1f2328"><tspan fill="#9a6700">›</tspan>  4 сайта — лендинги и сайты для бизнеса</text>
+      <animateTransform attributeName="transform" type="translate" dur="8s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.44375;0.48125;1.00000" values="0 8;0 8;0 0;0 0"/>
+      <text x="96" y="192" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" fill="#f0e9f2"><tspan fill="#5ad36a">›</tspan>  Telegram-бот — заказы, статусы и админ-панель</text>
     </g>
   </g>
-
-  <!-- строка 4: бот -->
   
   <g opacity="0">
-    <animate attributeName="opacity" dur="7s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.55714;0.59286;0.93429;0.93714;1.00000" values="0;0;1;1;0;0"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.49375;0.52500;0.90625;0.97500;1.00000" values="0;0;1;1;0;0"/>
     <g>
-      <animateTransform attributeName="transform" type="translate" dur="7s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.55714;0.60000;1.00000" values="0 8;0 8;0 0;0 0"/>
-      <text x="96" y="226" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" fill="#1f2328"><tspan fill="#9a6700">›</tspan>  Telegram-бот — заказы, статусы и админ-панель</text>
+      <animateTransform attributeName="transform" type="translate" dur="8s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.49375;0.53125;1.00000" values="0 8;0 8;0 0;0 0"/>
+      <text x="96" y="224" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" fill="#f0e9f2"><tspan fill="#5ad36a">›</tspan>  Сложные задачи — с командой разработчиков</text>
     </g>
   </g>
-
-  <!-- строка clear: появляется, набирается, очищает экран -->
+  
   <g opacity="0">
-    <animate attributeName="opacity" dur="7s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.82143;0.84286;0.93429;0.93714;1.00000" values="0;0;1;1;0;0"/>
-    <text x="96" y="270" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="26" fill="#8c959f">~ $ </text>
-    <g clip-path="url(#clearClip)">
-      <text x="158.608" y="270" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="26" fill="#1f2328">clear</text>
-    </g>
-    <g opacity="0">
-      <animate attributeName="opacity" dur="7s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.82857;0.92286;1.00000" values="0;1;0;0"/>
-      <rect y="247" width="11" height="27" fill="#9a6700">
-        <animate attributeName="x" dur="7s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.84286;0.91429;1.00000" values="158.608;158.608;244.868;244.868"/>
-      </rect>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.54375;0.57500;0.90625;0.97500;1.00000" values="0;0;1;1;0;0"/>
+    <g>
+      <animateTransform attributeName="transform" type="translate" dur="8s" repeatCount="indefinite" calcMode="linear" keyTimes="0.00000;0.54375;0.58125;1.00000" values="0 8;0 8;0 0;0 0"/>
+      <text x="96" y="256" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" fill="#c3a9c4"><tspan fill="#5ad36a">›</tspan>  Сайты от 5 000 ₽ · в работе использую ИИ</text>
     </g>
   </g>
 </svg>
