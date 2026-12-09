@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/ascii-eye.svg" alt="ASCII-глаз в терминальной карточке: зрачок плавно смотрит влево и вправо, глаз моргает" width="100%">
+  <img src="docs/snake-chase.svg" alt="Вид сверху: оливковая змея гонится за серой мышью по тёмному полю, мышь убегает рывками — бесконечный цикл" width="100%">
 </p>
 
 <h1 align="center">bananomonkey</h1>
