@@ -1,16 +1,16 @@
 /**
- * Генератор README-анимации «терминал с деплоем».
+ * Генератор README-анимации «терминал-приветствие».
  *
- * Тёмная карточка терминала: команда печатается посимвольно, затем
- * по очереди проходят build → test → deploy, загорается зелёный `live`,
- * появляется ссылка и мигающий курсор. В конце экран мягко гаснет и
- * возвращается к пустому промпту — цикл замыкается.
+ * Тёмная карточка терминала: посимвольно набирается приветствие
+ * «Привет! Это моё портфолио», затем аккуратно проявляются подзаголовок,
+ * стек и ссылка на сайт с зелёным статусом online. В конце всё мягко
+ * гаснет и возвращается к пустому промпту — цикл замыкается.
  *
  * Только SVG + SMIL, без JS и внешних шрифтов: работает внутри <img>,
  * в том числе в GitHub README.
  *
  * Запуск:  node docs/terminal-deploy-gen.mjs
- * Кадр:    node docs/terminal-deploy-gen.mjs --seek=5.6 --out=/tmp/t.svg
+ * Кадр:    node docs/terminal-deploy-gen.mjs --seek=4.5 --out=/tmp/t.svg
  *          (отрицательный begin у анимаций — удобно для скриншотов)
  */
 
@@ -30,21 +30,20 @@ const SEEK = argv.seek !== undefined ? Number(argv.seek) : null;
 const OUT = argv.out || join(__dirname, 'terminal-deploy.svg');
 
 const W = 1200;
-const H = 360;
-const T = 8; // цикл, секунды
-const F = (t) => Number((t / T).toFixed(5)); // секунды → keyTimes
+const H = 340;
+const T = 9; // цикл, секунды
+const F = (t) => Number((t / T).toFixed(5));
 
 const C = {
   bg: '#070a0e',
   win: '#0d1117',
-  bar: '#161b22',
-  line: '#30363d',
-  text: '#c9d1d9',
-  dim: '#6e7681',
+  bar: '#151b23',
+  line: '#2a313b',
+  text: '#e6edf3',
+  dim: '#7d8792',
   faint: '#3d444d',
   sand: '#e8d6b0',
   green: '#3fb950',
-  greenDim: '#1f6f34',
   blue: '#58a6ff',
   red: '#ff5f56',
   yellow: '#ffbd2e',
@@ -52,9 +51,25 @@ const C = {
 };
 
 const MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace";
-const FS = 21;
-const CW = FS * 0.602; // ширина символа моноширинного шрифта ≈ 12.6 px
-const BODY_X = 92;
+
+// Терминал по сетке: один левый край и предсказуемые отступы.
+const WIN = { x: 50, y: 20, w: 1100, h: 300, r: 16 };
+const BODY_X = 96;
+
+const GREETING = 'Привет! Это моё портфолио';
+const SUB = 'Веб-разработчик · DevOps';
+const TECH = 'Сайты · Telegram-боты · инфраструктура';
+const URL_TEXT = 'bananamonkey.github.io';
+
+const FS_GREET = 27;
+const CW_GREET = FS_GREET * 0.602;
+const PROMPT = 'vlad@portfolio';
+const PROMPT2 = ' ~ % ';
+const PROMPT_W = (PROMPT.length + PROMPT2.length) * CW_GREET;
+const GREET_X = BODY_X + PROMPT_W;
+const GREET_W = GREETING.length * CW_GREET + 10;
+
+const Y = { greet: 122, sub: 184, tech: 219, rule: 244, link: 282 };
 
 function anim(attr, keyTimes, values, opts = {}) {
   const tag = opts.type ? 'animateTransform' : 'animate';
@@ -62,227 +77,131 @@ function anim(attr, keyTimes, values, opts = {}) {
     ? `attributeName="transform" type="${opts.type}"`
     : `attributeName="${attr}"`;
   const calc = opts.calc || 'linear';
-  const splines = opts.splines ? ` keySplines="${opts.splines}"` : '';
-  const extra = opts.extra ? ` ${opts.extra}` : '';
   return `<${tag} ${attrName} dur="${opts.dur || T}s" repeatCount="indefinite" calcMode="${calc}" keyTimes="${keyTimes
     .map((k) => k.toFixed(5))
-    .join(';')}" values="${values.join(';')}"${splines}${extra}/>`;
+    .join(';')}" values="${values.join(';')}"/>`;
 }
 
-const dot =
-  (x, y, r, fill, opacity = 1) =>
-    `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" opacity="${opacity}"/>`;
+const fadeIn = (t) => anim('opacity', [0, F(t), F(t + 0.25), F(7.9), F(8.55), 1], ['0', '0', '1', '1', '0', '0']);
 
-/* ------------------------------------------------------------------ */
-/* Строки и их тайминги                                                */
-/* ------------------------------------------------------------------ */
-
-const CMD = 'git push origin main';
-const PROMPT = 'vlad@portfolio';
-const PROMPT2 = ' ~ % ';
-const PROMPT_W = (PROMPT.length + PROMPT2.length) * CW;
-const CMD_X = BODY_X + PROMPT_W;
-const CMD_W = CMD.length * CW + 6;
-
-const URL_TEXT = 'bananamonkey.github.io';
-const URL_X = BODY_X + 28;
-
-/* ------------------------------------------------------------------ */
-/* Сборка SVG                                                          */
-/* ------------------------------------------------------------------ */
-
-const Y = {
-  l1: 116,
-  l2: 154,
-  l3: 192,
-  l4: 230,
-  l5: 268,
-  l6: 308,
-};
-
-// Дорожки progress-баров.
-const BAR_X = 232;
-const BAR_W = 210;
-
-const content = `
-  <!-- строка 2: git output -->
+// Каждая строка: появляется со сдвигом вверх + гаснет в конце.
+function lineReveal(t, content) {
+  return `
   <g opacity="0">
-    ${anim('opacity', [0, F(2.2), F(2.5), 1], ['0', '0', '1', '1'])}
-    <text x="${BODY_X + 28}" y="${Y.l2}" font-family="${MONO}" font-size="17" fill="${C.dim}">Enumerating objects: 42, done.</text>
-  </g>
-
-  <!-- строка 3: build -->
-  <g opacity="0">
-    ${anim('opacity', [0, F(2.62), F(2.8), 1], ['0', '0', '1', '1'])}
-    <text x="${BODY_X}" y="${Y.l3}" font-family="${MONO}" font-size="${FS}" fill="${C.sand}">→</text>
-    <text x="${BODY_X + 28}" y="${Y.l3}" font-family="${MONO}" font-size="${FS}" fill="${C.text}">build</text>
-    <rect x="${BAR_X}" y="${Y.l3 - 11}" width="${BAR_W}" height="10" rx="5" fill="#232b37"/>
-    <rect x="${BAR_X}" y="${Y.l3 - 11}" width="0" height="10" rx="5" fill="${C.sand}">
-      ${anim('width', [0, F(2.8), F(3.55), 1], ['0', '0', String(BAR_W), String(BAR_W)])}
-    </rect>
-    <text x="${BAR_X + BAR_W + 14}" y="${Y.l3}" font-family="${MONO}" font-size="17" fill="${C.dim}" opacity="0">100%
-      ${anim('opacity', [0, F(3.52), F(3.6), 1], ['0', '0', '1', '1'])}
-    </text>
-    <g opacity="0">
-      ${anim('opacity', [0, F(3.58), F(3.64), 1], ['0', '0', '1', '1'])}
-      <g transform="translate(${BAR_X + BAR_W + 86} ${Y.l3 - 6})">
-        <g>
-          ${anim('transform', [0, F(3.58), F(3.66), F(3.72), 1], ['0', '0', '1.3', '1', '1'], { type: 'scale' })}
-          <text x="0" y="6" font-family="${MONO}" font-size="17" fill="${C.green}">ok</text>
-        </g>
-      </g>
+    ${anim('opacity', [0, F(t), F(t + 0.25), F(7.9), F(8.55), 1], ['0', '0', '1', '1', '0', '0'])}
+    <g>
+      ${anim('transform', [0, F(t), F(t + 0.3), 1], ['0 10', '0 10', '0 0', '0 0'], { type: 'translate' })}
+      ${content}
     </g>
-  </g>
-
-  <!-- строка 4: test -->
-  <g opacity="0">
-    ${anim('opacity', [0, F(3.72), F(3.9), 1], ['0', '0', '1', '1'])}
-    <text x="${BODY_X}" y="${Y.l4}" font-family="${MONO}" font-size="${FS}" fill="${C.sand}">→</text>
-    <text x="${BODY_X + 28}" y="${Y.l4}" font-family="${MONO}" font-size="${FS}" fill="${C.text}">test</text>
-    <text x="${BAR_X}" y="${Y.l4}" font-family="${MONO}" font-size="${FS}" fill="${C.blue}" opacity="0">42 passed
-      ${anim('opacity', [0, F(3.95), F(4.1), 1], ['0', '0', '1', '1'])}
-    </text>
-    <g opacity="0">
-      ${anim('opacity', [0, F(4.34), F(4.4), 1], ['0', '0', '1', '1'])}
-      <g transform="translate(${BAR_X + 148} ${Y.l4 - 6})">
-        <g>
-          ${anim('transform', [0, F(4.34), F(4.42), F(4.48), 1], ['0', '0', '1.3', '1', '1'], { type: 'scale' })}
-          <text x="0" y="6" font-family="${MONO}" font-size="17" fill="${C.green}">ok</text>
-        </g>
-      </g>
-    </g>
-  </g>
-
-  <!-- строка 5: deploy -->
-  <g opacity="0">
-    ${anim('opacity', [0, F(4.66), F(4.84), 1], ['0', '0', '1', '1'])}
-    <text x="${BODY_X}" y="${Y.l5}" font-family="${MONO}" font-size="${FS}" fill="${C.sand}">→</text>
-    <text x="${BODY_X + 28}" y="${Y.l5}" font-family="${MONO}" font-size="${FS}" fill="${C.text}">deploy</text>
-    <rect x="${BAR_X}" y="${Y.l5 - 11}" width="${BAR_W}" height="10" rx="5" fill="#232b37"/>
-    <rect x="${BAR_X}" y="${Y.l5 - 11}" width="0" height="10" rx="5" fill="${C.green}">
-      ${anim('width', [0, F(4.86), F(5.6), 1], ['0', '0', String(BAR_W), String(BAR_W)])}
-    </rect>
-
-    <g opacity="0">
-      ${anim('opacity', [0, F(5.62), F(5.72), 1], ['0', '0', '1', '1'])}
-      <g transform="translate(${BAR_X + BAR_W + 26} ${Y.l5 - 6})">
-        <g>
-          ${anim('transform', [0, F(5.62), F(5.7), F(5.78), 1], ['0', '0', '1.25', '1', '1'], { type: 'scale' })}
-          <circle cx="0" cy="0" r="5" fill="${C.green}">
-            ${anim('opacity', [0, F(5.7), F(5.78), 1], ['0', '1', '1', '1'])}
-          </circle>
-          <circle cx="0" cy="0" r="5" fill="${C.green}" opacity="0">
-            ${anim('r', [0, F(5.7), F(6.5), F(7.2), 1], ['5', '5', '12', '5', '5'])}
-            ${anim('opacity', [0, F(5.7), F(6.5), F(7.2), 1], ['0', '0.5', '0', '0.5', '0'])}
-          </circle>
-          <text x="16" y="6" font-family="${MONO}" font-size="17" fill="${C.green}">live</text>
-        </g>
-      </g>
-    </g>
-  </g>
-
-  <!-- строка 6: ссылка + курсор -->
-  <g opacity="0">
-    ${anim('opacity', [0, F(5.9), F(6.1), 1], ['0', '0', '1', '1'])}
-    <text x="${URL_X}" y="${Y.l6}" font-family="${MONO}" font-size="18" fill="${C.blue}" text-decoration="underline">${URL_TEXT}</text>
-    <rect x="${URL_X + URL_TEXT.length * 18 * 0.602 + 8}" y="${Y.l6 - 15}" width="10" height="20" fill="${C.sand}" opacity="0">
-      ${anim('opacity', [0, F(6.0), F(7.35), 1], ['0', '1', '1', '0'])}
-      ${anim('opacity', [0, 0.45, 0.5, 0.95, 1], ['1', '1', '0', '0', '1'], { dur: 1.05 })}
-    </rect>
-  </g>
-`;
+  </g>`;
+}
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="title desc">
-  <title id="title">Терминал: деплой портфолио</title>
-  <desc id="desc">Тёмная карточка терминала. Печатается команда git push origin main, затем по очереди выполняются build, test и deploy, загорается зелёный статус live и появляется ссылка на сайт. Цикл повторяется.</desc>
+  <title id="title">Терминал: приветствие и портфолио</title>
+  <desc id="desc">Тёмное окно терминала. В приглашении командной строки посимвольно набирается «Привет! Это моё портфолио», затем появляются подзаголовок «Веб-разработчик · DevOps», направления работы и ссылка на сайт со статусом online. Цикл повторяется.</desc>
   <defs>
     <linearGradient id="winG" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#10151c"/>
-      <stop offset="1" stop-color="#0b0f14"/>
+      <stop offset="0" stop-color="#10161e"/>
+      <stop offset="1" stop-color="#0a0e13"/>
     </linearGradient>
     <linearGradient id="barG" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#1b222c"/>
-      <stop offset="1" stop-color="#141a22"/>
-    </linearGradient>
-    <linearGradient id="sdG" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#d8c49a"/>
-      <stop offset="1" stop-color="#f0e3c4"/>
-    </linearGradient>
-    <linearGradient id="grG" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#2ea043"/>
-      <stop offset="1" stop-color="#56d364"/>
+      <stop offset="0" stop-color="#1a222c"/>
+      <stop offset="1" stop-color="#121820"/>
     </linearGradient>
     <radialGradient id="glowG" cx="50%" cy="50%" r="50%">
       <stop offset="0" stop-color="#3fb950" stop-opacity=".45"/>
       <stop offset="1" stop-color="#3fb950" stop-opacity="0"/>
     </radialGradient>
-    <clipPath id="cmdClip">
-      <rect x="${CMD_X}" y="${Y.l1 - 24}" width="0" height="34">
-        ${anim('width', [0, F(0.55), F(2.05), 1], ['0', '0', String(CMD_W), String(CMD_W)])}
+    <clipPath id="greetClip">
+      <rect x="${GREET_X}" y="${Y.greet - 30}" width="0" height="42">
+        ${anim('width', [0, F(0.7), F(3.0), 1], ['0', '0', String(GREET_W), String(GREET_W)])}
       </rect>
     </clipPath>
-    <filter id="soft" x="-8%" y="-12%" width="116%" height="128%">
-      <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#000" flood-opacity="0.55"/>
+    <filter id="soft" x="-10%" y="-15%" width="120%" height="135%">
+      <feDropShadow dx="0" dy="14" stdDeviation="20" flood-color="#000" flood-opacity="0.55"/>
     </filter>
   </defs>
 
   <rect width="${W}" height="${H}" fill="${C.bg}"/>
-  <ellipse cx="${W / 2}" cy="360" rx="470" ry="60" fill="#0f1720" opacity=".7"/>
 
   <g filter="url(#soft)">
-    <rect x="48" y="22" width="1104" height="316" rx="16" fill="${C.line}" opacity=".9"/>
-    <rect x="50" y="24" width="1100" height="312" rx="15" fill="url(#winG)"/>
-    <path d="M50 68 H1150" stroke="${C.line}" stroke-width="1"/>
-    <rect x="50" y="24" width="1100" height="45" rx="15" fill="url(#barG)"/>
-    <rect x="50" y="54" width="1100" height="15" fill="url(#barG)"/>
-    <path d="M50 69 H1150" stroke="#0a0e13" stroke-width="1"/>
+    <rect x="${WIN.x - 1}" y="${WIN.y - 1}" width="${WIN.w + 2}" height="${WIN.h + 2}" rx="${WIN.r + 1}" fill="#1b222c"/>
+    <rect x="${WIN.x}" y="${WIN.y}" width="${WIN.w}" height="${WIN.h}" rx="${WIN.r}" fill="url(#winG)"/>
+    <rect x="${WIN.x}" y="${WIN.y}" width="${WIN.w}" height="44" rx="${WIN.r}" fill="url(#barG)"/>
+    <rect x="${WIN.x}" y="${WIN.y + 24}" width="${WIN.w}" height="20" fill="url(#barG)"/>
+    <path d="M${WIN.x} ${WIN.y + 44} H${WIN.x + WIN.w}" stroke="#0a0e13" stroke-width="1"/>
+    <path d="M${WIN.x + 1} ${WIN.y + 45} H${WIN.x + WIN.w - 1}" stroke="#242c36" stroke-width="1"/>
   </g>
 
   <!-- кнопки окна -->
-  ${dot(82, 47, 6, C.red)}
-  ${dot(104, 47, 6, C.yellow)}
-  ${dot(126, 47, 6, C.dot)}
-
-  <text x="160" y="53" font-family="${MONO}" font-size="15" fill="${C.dim}">deploy — zsh</text>
-  <g transform="translate(1064 47)">
-    <circle r="4" fill="${C.sand}" opacity=".7"/>
-    <text x="12" y="5" font-family="${MONO}" font-size="14" fill="${C.dim}">main</text>
+  <circle cx="82" cy="42" r="6" fill="${C.red}"/>
+  <circle cx="104" cy="42" r="6" fill="${C.yellow}"/>
+  <circle cx="126" cy="42" r="6" fill="${C.dot}"/>
+  <text x="158" y="48" font-family="${MONO}" font-size="14" fill="${C.dim}">portfolio — zsh</text>
+  <g transform="translate(1064 42)">
+    <circle r="4" fill="${C.sand}" opacity=".65"/>
+    <text x="12" y="5" font-family="${MONO}" font-size="13" fill="${C.dim}">main</text>
   </g>
 
-  <!-- строка 1: промпт и команда -->
-  <text x="${BODY_X}" y="${Y.l1}" font-family="${MONO}" font-size="${FS}" fill="${C.sand}">${PROMPT}</text>
-  <text x="${BODY_X + PROMPT.length * CW}" y="${Y.l1}" font-family="${MONO}" font-size="${FS}" fill="${C.green}">${PROMPT2}</text>
+  <!-- строка 1: приглашение + приветствие -->
+  <text x="${BODY_X}" y="${Y.greet}" font-family="${MONO}" font-size="${FS_GREET}" fill="${C.sand}">${PROMPT}</text>
+  <text x="${BODY_X + PROMPT.length * CW_GREET}" y="${Y.greet}" font-family="${MONO}" font-size="${FS_GREET}" fill="${C.green}">${PROMPT2}</text>
+
   <g opacity="0">
-    ${anim('opacity', [0, F(0.15), F(6.9), F(7.5), 1], ['0', '1', '1', '0', '0'])}
-    <g clip-path="url(#cmdClip)">
-      <text x="${CMD_X}" y="${Y.l1}" font-family="${MONO}" font-size="${FS}" fill="${C.text}">${CMD}</text>
+    ${anim('opacity', [0, F(0.2), F(7.9), F(8.55), 1], ['0', '1', '1', '0', '0'])}
+    <g clip-path="url(#greetClip)">
+      <text x="${GREET_X}" y="${Y.greet}" font-family="${MONO}" font-size="${FS_GREET}" font-weight="500" fill="${C.text}">${GREETING}</text>
     </g>
   </g>
 
-  <!-- курсор у промпта -->
+  <!-- курсор: стоит у приглашения, едет за печатью, потом мигает в конце -->
   <g opacity="0">
-    ${anim('opacity', [0, F(0.45), F(0.55), F(7.45), F(7.55), 1], ['1', '1', '0', '0', '1', '1'])}
-    <rect x="${CMD_X}" y="${Y.l1 - 18}" width="10" height="22" fill="${C.sand}">
+    ${anim('opacity', [0, F(0.05), F(3.35), F(3.5), 1], ['0', '1', '1', '0', '0'])}
+    <rect y="${Y.greet - 24}" width="12" height="28" fill="${C.sand}">
+      ${anim('x', [0, F(0.7), F(3.0), 1], [String(GREET_X), String(GREET_X), String(GREET_X + GREET_W), String(GREET_X + GREET_W)])}
       ${anim('opacity', [0, 0.45, 0.5, 0.95, 1], ['1', '1', '0', '0', '1'], { dur: 1.05 })}
     </rect>
   </g>
 
-  <!-- курсор после набранной команды -->
+  <!-- строка 2: роль -->
+  ${lineReveal(
+    3.25,
+    `<text x="${BODY_X}" y="${Y.sub}" font-family="${MONO}" font-size="20" fill="${C.sand}">${SUB}</text>`
+  )}
+
+  <!-- строка 3: направления -->
+  ${lineReveal(
+    3.8,
+    `<text x="${BODY_X}" y="${Y.tech}" font-family="${MONO}" font-size="17" fill="${C.dim}">${TECH}</text>`
+  )}
+
+  <!-- разделитель -->
   <g opacity="0">
-    ${anim('opacity', [0, F(2.05), F(2.15), F(2.55), F(2.65), 1], ['0', '0', '1', '1', '0', '0'])}
-    <rect x="${CMD_X + CMD_W + 3}" y="${Y.l1 - 18}" width="10" height="22" fill="${C.sand}">
+    ${fadeIn(4.2)}
+    <path d="M${BODY_X} ${Y.rule} H${WIN.x + WIN.w - 70}" stroke="${C.line}" stroke-width="1" opacity=".55"/>
+  </g>
+
+  <!-- строка 4: ссылка + статус -->
+  ${lineReveal(
+    4.45,
+    `<text x="${BODY_X}" y="${Y.link}" font-family="${MONO}" font-size="19" fill="${C.blue}" text-decoration="underline">${URL_TEXT}</text>
+     <g transform="translate(${BODY_X + URL_TEXT.length * 19 * 0.602 + 32} ${Y.link - 6})">
+       <circle r="5" fill="${C.green}"/>
+       <circle r="5" fill="${C.green}" opacity="0">
+         ${anim('r', [0, F(5.1), F(5.9), F(6.7), F(7.5), 1], ['5', '5', '12', '5', '12', '5'])}
+         ${anim('opacity', [0, F(5.1), F(5.9), F(6.7), F(7.5), 1], ['0', '.45', '0', '.45', '0', '0'])}
+       </circle>
+       <text x="16" y="7" font-family="${MONO}" font-size="16" fill="${C.green}">online</text>
+     </g>`
+  )}
+
+  <!-- приглашение второго цикла: пустой промпт остаётся в конце -->
+  <g opacity="0">
+    ${anim('opacity', [0, F(8.55), F(8.7), 1], ['0', '0', '1', '1'])}
+    <rect x="${GREET_X}" y="${Y.greet - 24}" width="12" height="28" fill="${C.sand}">
       ${anim('opacity', [0, 0.45, 0.5, 0.95, 1], ['1', '1', '0', '0', '1'], { dur: 1.05 })}
     </rect>
   </g>
-
-  <!-- всё содержимое гаснет в конце -->
-  <g opacity="0">
-    ${anim('opacity', [0, F(0.15), F(6.9), F(7.5), 1], ['0', '1', '1', '0', '0'])}
-    ${content}
-  </g>
-
-  <!-- нижний блик -->
-  <path d="M50 318 Q600 342 1150 318" fill="none" stroke="#ffffff" stroke-width="1" opacity=".04"/>
 </svg>
 `;
 

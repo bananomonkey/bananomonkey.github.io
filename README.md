@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/terminal-deploy.svg" alt="Терминал: набирается git push, проходят build, test и deploy, загорается зелёный live и появляется ссылка на сайт" width="100%">
+  <img src="docs/terminal-deploy.svg" alt="Терминал: набирается приветствие «Привет! Это моё портфолио», затем появляются роль, направления работы и ссылка на сайт со статусом online" width="100%">
 </p>
 
 <h1 align="center">bananomonkey</h1>
