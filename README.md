@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/terminal-deploy.svg" alt="Терминал: набирается приветствие «Привет! Это моё портфолио», затем появляются роль, направления работы и ссылка на сайт со статусом online" width="100%">
+  <img src="docs/terminal-deploy.svg" alt="Терминал: набирается приветствие «Привет! Это моё портфолио», затем появляется список — четыре сайта и Telegram-бот" width="100%">
 </p>
 
 <h1 align="center">bananomonkey</h1>
@@ -22,4 +22,4 @@
 
 **Ссылки:** [сайт](https://bananomonkey.github.io/) · [Telegram](https://t.me/Sniri) · [GitHub](https://github.com/bananomonkey) · [telegram-shop-bot](https://github.com/bananomonkey/telegram-shop-bot)
 
-**Партнёрство:** дистрибьютер [Suflyor — голосового телепромптера для Android](https://github.com/olerast67/voice-teleprompter-android).
+**Контрибьютор:** [Suflyor — голосовой телепромптер для Android](https://github.com/olerast67/voice-teleprompter-android).
