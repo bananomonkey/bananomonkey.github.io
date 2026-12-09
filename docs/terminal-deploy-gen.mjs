@@ -53,8 +53,8 @@ const BODY_X = 96;
 const GREETING = 'Привет! Это моё портфолио';
 const L2 = '4 сайта — лендинги и сайты для бизнеса';
 const L3 = 'Telegram-бот — заказы, статусы и админ-панель';
-const L4 = 'Сложные задачи — с командой разработчиков';
-const L5 = 'Сайты от 5 000 ₽ · в работе использую ИИ';
+const L4 = 'Сложные задачи — могу подключить команду';
+const L5 = 'Сайты от 5 000 ₽ · для фото могу использовать ИИ';
 
 const FS_GREET = 26;
 const CW_GREET = FS_GREET * 0.602;
@@ -152,7 +152,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" wid
   )}
   ${lineReveal(
     4.35,
-    `<text x="${BODY_X}" y="${Y.l5}" font-family="${MONO}" font-size="18" fill="${C.dim}"><tspan fill="${C.green}">›</tspan>  ${L5}</text>`
+    `<text x="${BODY_X}" y="${Y.l5}" font-family="${MONO}" font-size="18" fill="${C.text}"><tspan fill="${C.green}">›</tspan>  ${L5}</text>`
   )}
 </svg>
 `;
