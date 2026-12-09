@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/terminal-deploy.svg" alt="Терминал: набирается приветствие «Привет! Это моё портфолио», затем появляется список — четыре сайта и Telegram-бот" width="100%">
+  <img src="docs/terminal-deploy.svg" alt="Терминал: набирается приветствие «Привет! Это моё портфолио», появляется список работ, затем команда clear очищает экран и цикл повторяется" width="100%">
 </p>
 
 <h1 align="center">bananomonkey</h1>
